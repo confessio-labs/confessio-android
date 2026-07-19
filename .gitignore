@@ -1,0 +1,33 @@
+# Fichiers de build Gradle
+.gradle/
+build/
+app/build/
+app/release/
+
+# Dépendances Node.js
+node_modules/
+scripts/
+
+# IDEs (Android Studio / IntelliJ)
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.kotlin/
+
+# Fichiers de configuration locale (Secrets)
+local.properties
+*.jks
+*.keystore
+*.pepk
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Fichiers temporaires ou logs
+*.log
+captures/
+.externalNativeBuild/
+.cxx/

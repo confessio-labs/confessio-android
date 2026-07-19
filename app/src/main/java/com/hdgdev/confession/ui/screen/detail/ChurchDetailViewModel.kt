@@ -1,0 +1,42 @@
+package com.hdgdev.confession.ui.screen.detail
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.hdgdev.confession.domain.model.ChurchDetails
+import com.hdgdev.confession.domain.usecase.GetChurchDetailsUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import java.util.UUID
+import javax.inject.Inject
+
+@HiltViewModel
+class ChurchDetailViewModel @Inject constructor(
+    private val getChurchDetailsUseCase: GetChurchDetailsUseCase
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow<ChurchDetailUiState>(ChurchDetailUiState.Loading)
+    val uiState: StateFlow<ChurchDetailUiState> = _uiState
+
+    fun loadChurchDetails(churchIdString: String) {
+        viewModelScope.launch {
+            _uiState.value = ChurchDetailUiState.Loading
+            try {
+                val churchId = UUID.fromString(churchIdString)
+                val details = getChurchDetailsUseCase(churchId)
+                _uiState.value = ChurchDetailUiState.Success(details)
+            } catch (e: IllegalArgumentException) {
+                _uiState.value = ChurchDetailUiState.Error("Identifiant d'église invalide")
+            } catch (e: Exception) {
+                _uiState.value = ChurchDetailUiState.Error(e.message ?: "Erreur inconnue")
+            }
+        }
+    }
+}
+
+sealed interface ChurchDetailUiState {
+    object Loading : ChurchDetailUiState
+    data class Success(val details: ChurchDetails) : ChurchDetailUiState
+    data class Error(val message: String) : ChurchDetailUiState
+}

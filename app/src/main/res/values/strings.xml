@@ -1,0 +1,299 @@
+<resources>
+    <string name="app_name">Confessio</string>
+    <string name="search_hint">Rechercher église, ville ou diocèse</string>
+    <string name="searching_places">Recherche…</string>
+    <string name="search_no_suggestions">Aucune suggestion</string>
+    <string name="clear_search">Effacer la recherche</string>
+    <string name="open_search_bar">Ouvrir la recherche</string>
+    <string name="close_search_bar">Fermer la recherche</string>
+    <string name="search_type_church">Église</string>
+    <string name="search_type_diocese">Diocèse</string>
+    <string name="search_type_location">Lieu</string>
+    <string name="error_loading">Impossible de charger les églises</string>
+    <string name="no_confession_schedule">Aucun horaire de confession disponible.</string>
+    <string name="no_results">Aucune église trouvée</string>
+    <string name="error_church_not_found">Église non trouvée</string>
+    <string name="loading_confession_schedule">Les horaires de confession seront bientôt disponibles.</string>
+    <string name="invalid_church_id">ID d\'église invalide</string>
+    <string name="church_id_label">ID : %1$s</string>
+    <string name="church_detail_title">Détails de l\'église</string>
+    <string name="confession_schedules">Horaires des confessions</string>
+    <string name="schedule_validity_title">Validité</string>
+    <string name="schedule_verified_badge">Très fiable</string>
+    <string name="schedule_quality_high">Fiabilité élevée</string>
+    <string name="schedule_quality_medium">Sources croisées</string>
+    <string name="schedule_quality_low">Source unique</string>
+    <string name="schedule_validity_summary">Les horaires marqués « Très fiable » proviennent d\'une source déjà validée.</string>
+    <string name="schedule_sources_label">Sources</string>
+    <string name="no_schedule_available">Aucun horaire disponible pour le moment.</string>
+    <string name="schedules_source_info">Les horaires proviennent de sources externes et peuvent être amenés à changer.</string>
+    <string name="view_on_trouverunemesse">Voir le site</string>
+    <string name="settings">Paramètres</string>
+    <string name="confessio_website">confessio.fr</string>
+    <string name="api_source_title">Source des données</string>
+    <string name="api_source_description">Les données proviennent de l\'API de confessio.fr</string>
+    <string name="mass_schedule_title">Horaires de messe</string>
+    <string name="mass_schedule_description">Consultez les horaires complets sur messe.info</string>
+    <string name="developer_note_title">Mot du développeur</string>
+    <string name="developer_note_content">Cette application est une initiative indépendante visant à faciliter l\'accès aux horaires de confession en France.</string>
+    <string name="send_feedback">Envoyer un commentaire</string>
+    <string name="feedback_email_hint">hdg.developpeur@gmail.com</string>
+    <string name="list_view">Liste</string>
+    <string name="map_view">Carte</string>
+    <string name="filter_today_title">Aujourd\'hui</string>
+    <string name="filter_today_enabled">Confessions du jour</string>
+    <string name="filter_tomorrow_title">Demain</string>
+    <string name="filter_tomorrow_enabled">Confessions du lendemain</string>
+    <string name="filter_all_title">Toutes</string>
+    <string name="filter_all_enabled">Avec ou sans horaires</string>
+    <string name="zoom_to_see_churches">Zoomez pour voir les églises</string>
+    <string name="loading_churches">Chargement…</string>
+    <string name="updating_map_results">Actualisation de la zone…</string>
+    <string name="search_loading_results">Recherche du lieu…</string>
+    <string name="search_error">Erreur de recherche</string>
+    <string name="address_not_available">Pas d\'adresse disponible</string>
+    <string name="nearby_churches">Églises à proximité</string>
+    <string name="nearby_churches_hint">Touchez une église pour la situer sur la carte</string>
+    <string name="nearby_churches_empty_hint">Déplacez la carte ou zoomez pour charger d\'autres églises.</string>
+    <string name="selected_church_title">Église sélectionnée</string>
+    <string name="other_nearby_churches">Autres églises proches</string>
+    <string name="no_other_churches_nearby">Aucune autre église chargée dans cette zone.</string>
+    <string name="open_church_details">Voir la fiche</string>
+    <string name="open_directions">Itinéraire</string>
+    <string name="clear_selection">Désélectionner</string>
+    <string name="quick_preview_next_confession">Prochaine confession</string>
+    <string name="tap_to_clear_selection">Touchez à nouveau pour désélectionner cette église.</string>
+    <string name="results">résultats</string>
+    <string name="recenter_map">Recentrer</string>
+    <string name="search_this_area">Rechercher ici</string>
+    <string name="refresh_map_results">Actualiser</string>
+    <string name="my_location">Ma position</string>
+    <string name="data_source_memory_cache">cache mémoire</string>
+    <string name="data_source_local_cache">cache local</string>
+    <string name="data_source_network">réseau</string>
+    <string name="map_result_summary">%1$d résultats · %2$s</string>
+    <string name="confess_action">Se confesser</string>
+    <string name="confession_menu_title">Se confesser</string>
+    <string name="how_to_confess">Comment se confesser</string>
+    <string name="examination_of_conscience">Examen de conscience</string>
+    <string name="confession_guide_content">[Contenu pédagogique sur la confession…]</string>
+    <string name="examination_conscience_content">[Contenu de l’examen de conscience…]</string>
+
+    <string name="examination_intro">
+Il faut rechercher au moins tous les péchés mortels dont on se souvient et qui n’ont pas encore été confessés dans une bonne confession et à un prêtre ayant les pouvoirs pour absoudre. Un péché est mortel s’il y a : gravité de matière, pleine connaissance et plein consentement. Indiquer, dans la mesure du possible, leur espèce et leur nombre (même pour les désirs). Pour cela on demande à Dieu la grâce de bien connaître ses fautes et on s’examine sur les Dix Commandements et les préceptes de l’Église, sur les péchés capitaux et les devoirs de notre état. Il faudra penser à accuser également les péchés qui ont pu être commis par omission.\n\nN.B.: La confession est sacrilège lorsqu’on a volontairement caché des fautes mortelles.
+</string>
+
+    <string name="commandment_1">
+Dieu est-il au centre de ma vie ? Est-il bien pour moi un Père à l’amour duquel je réponds par un amour total et une généreuse obéissance ? Jésus est-il vraiment mon Maître et mon modèle, celui dont je vis par la foi et les sacrements ?\n\nManquements par omission ou négligence dans les prières (matin, soir, dans les tentations) et la réception des sacrements. Tiédeur. Respect humain pour manifester sa foi. Parole ou acte contre la religion. Adhésion à des mouvements incompatibles avec la foi catholique. Superstitions, spiritisme. Avoir tenté Dieu.\n\nPéchés contre la foi : refus d’adhérer à une ou plusieurs vérités révélées. Doutes volontaires. Négligeance dans sa propre formation religieuse. Lectures, émissions et spectacles portant atteinte à la foi ou à la morale.\n\nPéchés contre l’espérance : manque de confiance en la bonté et la providence de Dieu. Découragement, désespoir. Compter sur ses seules forces. Prétexter de la bonté de Dieu pour pécher. Ne pas désirer le ciel.\n\nPéchés contre la charité : indifférence par rapport à Dieu ; absence de prière et de pratique religieuse. Sacrilèges en profanant les choses saintes, en particulier confessions (incomplètes volontairement) et communions sacrilèges (reçues en état de péché mortel). Envers le prochain : refus de voir Dieu dans nos frères; haines, mépris, moqueries ; refus d’assister son prochain dans les graves nécessités.
+</string>
+
+    <string name="commandment_2">
+Transgresser les serments et vœux faits en son nom. Associer son nom à des serments faux ou inutiles. Blasphémer son nom, celui de la Vierge ou des saints. Prononcer des imprécations contre soi ou contre autrui.
+</string>
+
+    <string name="commandment_3">
+Avoir manqué à la sainte Messe par sa faute, y être arrivé en retard. Avoir fait ou fait faire “des travaux et des occupations qui empêchent le culte dû à Dieu, la joie propre au jour du Seigneur, ou la détente convenable de l’esprit et du corps” (can.1247). Avoir été à des amusements ou réunions dangereuses pour la foi ou les mœurs.
+</string>
+
+    <string name="commandment_4">
+Enfants de tous âges : Manque d’amour, de respect, d’obéissance (dans les limites de leur autorité), de reconnaissance et d’assistance (matérielle, spirituelle) aux parents.\n\nParents : ne pas témoigner de l’affection à tous ses enfants ; ne pas leur donner l’exemple d’une vie vertueuse et chrétienne. Envers ceux encore sous leur dépendance : manquements dans leur formation humaine et chrétienne (instruction religieuse, choix de l’école); et dans ses devoirs de surveillance, de conseil et de corrections nécessaires.\n\nTous : disputes d’intérêt en famille. Manquements dans l’accomplissement du travail dans le respect dû à l’autorité (dans le métier, la vie collective) ou dans les responsabilités des dirigeants (conditions de travail honnêtes, juste salaire, respect vis-à-vis des employés). Insoumission aux lois civiles justes (impôts, service militaire, devoir civique).
+</string>
+
+    <string name="commandment_5">
+Meurtre, tentative de suicide, imprudence exposant à tuer ou blesser son prochain (sport à risque, transgression grave et volontaire du code de la route, conduite en état d’ivresse). Colères, disputes, vengeances, refus de pardon, rancunes, envie, jalousie, drogue. Excès dans les boissons, gourmandise. Attitude insultante et scandaleuse. Participation (par action ou par omission), à la stérilisation, à l’avortement, à l’euthanasie, au suicide. Incitation à la violence, à la lutte des classes. Haine raciale ou ethnique.
+</string>
+
+    <string name="commandment_6_9">
+Pensées, désirs et actes commis seul ou avec d’autres contre la pureté. Conversations et chansons déshonnêtes. Lectures, spectacles (TV, films,…), fréquentation de lieux exposant à l’impureté. Responsabilité dans le péché d’autrui (danse, mode et attitude provocantes).\n\nPersonnes mariées : Limitation de l’usage du mariage aux jours inféconds sans cause sérieuse. Moyens contraceptifs, ponctuels ou permanents. Refus des droits du conjoint. Adultère (pensées, désirs, actions). Infidélité affective. Liaison extra-matrimoniale. Divorce. “Remariage”.\n\nFiancés : Manifestations de tendresse excessivement sensuelles. Relations pré-matrimoniales. Cohabitation.
+</string>
+
+    <string name="commandment_7_10">
+Participation directe ou indirecte à des vols, fraudes, injustices. Dettes impayées. Non restitution. Recel d’objets volés. Tort causé dans les ventes, contrats, transactions. Tricheries. Fraudes. Pots de vin. Non-respect des lois sociales justes sur le travail, les assurances… Travail bâclé ; perte de temps. Dépenses excessives, par luxe, vanité, etc. Gaspillage.
+</string>
+
+    <string name="commandment_8">
+Mensonges. Faux témoignage. Accusations injustes. Jugements téméraires. Calomnies (personnes ou institutions). Secrets violés. Médisances, ragots. Refus de réparer ou de rectifier.
+</string>
+
+    <string name="church_precepts">
+1. Tu sanctifieras les dimanches et fêtes d’obligation (en France : Noël, Pâques, Ascension, Pentecôte, Assomption, Toussaint) : par l’assistance à la messe et l’abstention d’activités contraires à la sanctification du jour du Seigneur.\n\n2. Tu te confesseras au moins une fois l’an.\n\n3. Tu communieras chaque année au Temps pascal (de Pâques à la Pentecôte).\n\n4. Tu jeûneras ou feras abstinence les jours fixés. Jeûne et abstinence : Mercredi des Cendres et Vendredi Saint ; abstinence : tous les vendredis de l’année (les vendredis autres que ceux du Carême, on peut remplacer l’abstinence par une autre pénitence).\n\n5. Tu contribueras selon tes moyens aux dépenses de l’Église.
+</string>
+
+    <string name="state_duties">
+1. Devoirs de chrétien : effort pour tendre à la perfection de la charité ; témoignage de cohérence entre la foi et les œuvres ; fidélité à la vocation reçue de Dieu ; dimension apostolique de sa vie ; approfondissement de sa foi ; aide à l’Église ; respect et obéissance à la hiérarchie dans ce qui dépend de son autorité.\n\n2. Devoirs dans la famille : fidélité et don de soi dans le mariage ; générosité dans la procréation et l’éducation des enfants ; amour et entraide ; affection et assistance aux ascendants.\n\n3. Devoirs dans la profession : application au travail ; sens de la justice dans les rapports professionnels, dans les contrats.\n\n4. Devoirs dans la cité : participation à la vie de la cité, devoir électoral ; respect des lois justes ; effort pour faire changer les lois injustes (avortement, …) ; solidarité avec les plus démunis.
+</string>
+
+    <string name="capital_sins">
+Il faut soumettre à la raison et à la loi de Dieu les passions déréglées par le péché originel et nos propres péchés. On distingue sept tendances qui nous inclinent au mal :\n\n• L’orgueil : amour désordonné de soi-même qui engendre l’ambition, la présomption, la vaine gloire, les attitudes hautaines, les vanités mondaines.\n\n• L’avarice : attachement désordonné aux richesses qui engendre l’injustice, l’endurcissement du cœur, le défaut de générosité pour faire l’aumône, l’aveuglement de l’esprit.\n\n• La luxure : vice contraire, voir 6e et 9e commandements.\n\n• L’envie : nous attriste à la vue des qualités ou des succès d’autrui ; engendre la calomnie, la jalousie, les discordes, les actions portant tort à autrui.\n\n• La gourmandise : excès dans le manger et le boire (alcoolisme) qui met en danger notre santé et nous fait perdre la possession de nous-mêmes.\n\n• La colère : fait perdre le contrôle de soi-même et porte aux injures, querelles, coups…\n\n• La paresse : incline à fuir l’effort dans le travail, l’accomplissement des devoirs.
+</string>
+
+    <string name="examination_source">Source : Association Notre Dame de Chrétienté (www.nd-chretiente.com)</string>
+
+    <string name="how_to_confess_title">Comment se confesser</string>
+
+    <string name="confession_step_1">« Au nom du Père et du Fils et du Saint-Esprit. »</string>
+    <string name="confession_step_2">« Mon Père, bénissez-moi parce que j’ai péché. »</string>
+    <string name="confession_step_3">« Je ne me suis pas confessé depuis… J’ai reçu (ou je n’ai pas reçu) l’absolution… J’ai fait (ou je n’ai pas fait) ma pénitence… »</string>
+    <string name="confession_step_4">« Je confesse à Dieu tout-puissant, à la bienheureuse Marie toujours Vierge, à saint Michel Archange, à saint Jean-Baptiste, aux saints apôtres Pierre et Paul, à tous les saints et à vous mon père, que j’ai beaucoup péché, par pensées, par paroles, par action et par omission »…</string>
+    <string name="confession_step_5">Dites vos fautes au prêtre, comme vous les diriez au Christ qu’il représente. « Je m’accuse de tels et telles péchés…, de ceux que j’ai pu oublier et de tous ceux de ma vie passée ; j’en demande pardon à Dieu et à vous, mon père, pénitence et absolution si vous m’en jugez digne. »\n\nPoursuivre : « C’est ma faute, c’est ma faute, c’est ma très grande faute. C’est pourquoi je supplie la bienheureuse Marie toujours Vierge, saint Michel Archange, saint Jean Baptiste, les saints apôtres Pierre et Paul, tous les saints et vous mon père, de prier pour moi le Seigneur notre Dieu. »</string>
+    <string name="confession_step_6">Écoutez les avis du confesseur.</string>
+    <string name="confession_step_7">Puis, pendant que le prêtre donne l’absolution, récitez l’acte de contrition :\n\n« Mon Dieu, j’ai un très grand regret de vous avoir offensé, parce que vous êtes infiniment bon et que le péché vous déplait. Je prends la ferme résolution, avec le secours de votre Sainte Grâce, de ne plus vous offenser et de faire pénitence ».\n\nRemerciez Dieu pour le grand don de ce sacrement et faites, sans tarder, la pénitence que le prêtre vous a imposée.</string>
+
+    <string name="confession_guide_source">Source : Association Notre Dame de Chrétienté (www.nd-chretiente.com)</string>
+
+    <string name="sacrament_of_penance_title">Le sacrement de pénitence</string>
+
+    <string name="contrition_title">1. La contrition</string>
+    <string name="contrition_subtitle">Douleur de ses péchés et résolution de ne plus les commettre.</string>
+
+    <string name="confession_title">2. La confession</string>
+    <string name="confession_subtitle">Accusation sincère de ses péchés à un prêtre.</string>
+
+    <string name="absolution_title">3. L’absolution</string>
+    <string name="absolution_subtitle">Pardon sacramentel donné par le prêtre au nom de Dieu.</string>
+
+    <string name="satisfaction_title">4. La satisfaction</string>
+    <string name="satisfaction_subtitle">Pénitence accomplie pour réparer le mal commis.</string>
+
+    <string name="contrition_title_full">La contrition</string>
+
+    <string name="contrition_intro">
+Le mot « contrition » vient du latin contere (broyer, briser). C’est la douleur spirituelle du cœur qui déteste ses péchés personnels et les regrette. Ou, comme la définit le concile de Trente, la contrition « est une douleur de l’âme et une détestation du péché commis, avec le propos de ne pas pécher à l’avenir ».
+</string>
+
+    <string name="contrition_perfect_imperfect">
+La contrition parfaite a pour motif la charité envers Dieu, elle est animée par la crainte filiale, qui provient de l’amour. La contrition parfaite regarde d’abord le péché en tant qu’il est une offense à Dieu, et quelque chose qui nous sépare de Lui. La contrition parfaite peut exister avant de recevoir le sacrement de Pénitence, et donc réconcilier avec Dieu, mais elle inclut toujours le désir du sacrement de Pénitence. Autrement dit, quelqu’un qui ferait un acte de contrition parfaite doit toujours aller se confesser dès que possible.\n\nLa contrition imparfaite (plus précisément appelée « attrition ») est le regret des péchés qui, fondé sur la vertu théologale de foi, provient de la crainte servile. Cette crainte est celle d’être séparé de Dieu, en tant qu’il doit être notre bien (dans la béatitude du Ciel), ou encore la crainte du châtiment encouru pour nos péchés.\n\nL’attrition est donc insuffisante en soi pour obtenir le pardon des péchés, car il faut la charité pour nous tourner à nouveau vers Dieu. Mais par la force du sacrement de Pénitence, l’attrition suffit pour obtenir le pardon des péchés : l’attrition est en quelque sorte « transformée » en contrition.
+</string>
+
+    <string name="contrition_examination">
+La contrition est une détestation du péché, c’est-à-dire qu’il doit être reconnu pour ce qu’il est : un mal. Quelqu’un qui ne détesterait pas son péché, mais qui y resterait attaché, n’obtiendrait pas le pardon.\n\nLa contrition doit suivre un sérieux examen de conscience. L’examen de conscience est le fait de se rappeler à son esprit les péchés commis depuis la dernière confession bien faite, qu’ils l’aient été en pensée, en actions, en paroles ou par omission, contre les Dix Commandements, les commandements de l’Église, et les obligations de notre état de vie. On peut aussi, par exemple, procéder en nous examinant sur nos relations 1° par rapport à Dieu, 2° par rapport à nous-mêmes, 3° par rapport au prochain.
+</string>
+
+    <string name="contrition_firm_purpose">
+La contrition doit inclure « le propos de ne pas pécher à l’avenir », comme dit le concile de Trente. Le propos est la résolution actuelle de ne plus vouloir retomber dans le péché. Le propos doit être ferme, efficient et général. Ferme, c’est-à-dire que l’on est décidé à ne pas retomber dans le péché (même si la crainte de retomber peut coexister avec le ferme propos). Efficient, c’est-à-dire quand on prend les moyens adéquats pour tenir notre résolution. Il s’agit soit de moyens positifs (actes de la vertu qu’il faut développer, prière ciblée, etc.), soit de moyens négatifs (principalement, éviter les occasions de péché, c’est-à-dire les circonstances, les objets ou les personnes qui nous amènent au péché). Général, c’est-à-dire que le propos doit inclure tous les péchés mortels.\n\nCe ferme propos de ne plus pécher à l’avenir est nécessaire pour le sacrement : quelqu’un qui ne serait pas décidé de cesser tel ou tel péché n’obtiendrait pas le pardon. Car si Dieu veut pardonner au pécheur, il veut aussi qu’il se convertisse et ne pèche plus. Comme nous le dit l’Écriture : « Prendrai-je plaisir à la mort du méchant – oracle du Seigneur Yahweh ? N’est-ce pas plutôt à ce qu’il se détourne de ses voies et qu’il vive ? » (Ez 18, 23) ; ou encore, ce que dit Notre-Seigneur à la femme adultère : « Je ne vous condamne pas non plus. Allez, et ne péchez plus » (Jn 8, 11).
+</string>
+
+    <string name="contrition_references">
+↑1 14e session, 4e chapitre sur le sacrement de la Pénitence (Denzinger [DS], n°1676)\n↑2 Idem, DS 1677\n↑3 La contrition parfaite n’est donc pas nécessaire pour recevoir le pardon des péchés dans le sacrement.\n↑4 C’est-à-dire, au moment du sacrement de la Pénitence.\n↑5 C’est-à-dire, la prière qui demande la vertu dont on a besoin, ou d’être délivré des tentations contre telle ou telle vertu
+</string>
+
+    <string name="contrition_source">Source : Claves (claves.org)</string>
+
+    <string name="confession_title_full">La confession</string>
+
+    <string name="confession_intro">
+Le mot « confession » vient du latin confiteri, avouer, révéler. On peut définir la confession comme l’accusation des péchés personnels commis après le baptême, accusation qui est faite auprès du prêtre compétent, afin d’en obtenir l’absolution.\n\nLa nécessité d’avouer ses péchés auprès d’un prêtre se fonde sur la parole du Christ instituant le sacrement de la Pénitence : « les péchés seront remis à ceux auxquels vous les remettrez, et ils seront retenus à ceux auxquels vous les retiendrez » (Jn 20, 23). Le fait que les Apôtres (et leurs successeurs, et les prêtres) doivent décider s’ils doivent remettre ou non les péchés implique qu’ils doivent poser un jugement, et donc qu’on leur a exposé les péchés pour lesquels il faut donner (ou non) le pardon.
+</string>
+
+    <string name="confession_truth">
+La confession doit être vraie, c’est-à-dire qu’il faut dire fidèlement le vrai. Cacher volontairement un péché mortel rend le sacrement de la Pénitence invalide (donc aucun péché n’est pardonné), et le pénitent se rend coupable d’un péché supplémentaire de sacrilège. Il est important au début de sa confession d’informer le prêtre de quand date notre dernière confession, et quel est notre état de vie.
+</string>
+
+    <string name="confession_integrity">
+La confession doit être intègre, c’est-à-dire qu’il faut confesser tous les péchés mortels commis après le baptême et qui n’ont pas déjà été confessés dans le sacrement de Pénitence. Au moins, tous ceux dont on se souvient au moment du sacrement, après un sérieux examen de conscience. Il faut confesser des péchés précis, avec leur nombre et leurs circonstances.\n\nDes péchés précis, c’est-à-dire qu’il ne suffit pas de dire « j’ai péché contre la charité » ; il faut avouer des faits précis, concrets : « j’ai parlé de manière irrespectueuse à un collègue », « j’ai entretenu des pensées de jalousie envers un membre de ma famille », etc. À noter qu’il faut confesser un péché qu’on a eu l’intention de commettre, même si concrètement on n’a pas pu passer à la réalisation.\n\nIl faut indiquer – au moins approximativement, si on ne se souvient pas de manière précise – le nombre ou la fréquence des péchés : d’une part, c’est pour manifester un vrai regret de tous et chacun de ces péchés ; d’autre part, cela peut aider le prêtre pour évaluer notre situation de pénitent et nous donner des conseils appropriés.\n\nEnfin, il faut également indiquer les circonstances qui peuvent modifier la gravité d’un acte. Par exemple, un vol commis dans une église a également la gravité d’un sacrilège ; des péchés contre le 6e et le 9e commandement commis par une personne mariée pourront avoir en plus la gravité d’un adultère ; frapper quelqu’un dans un cadre de légitime défense; etc. Il faut également préciser les conséquences possibles de certains actes, surtout quand elles sont graves (par exemple, si à cause d’un mensonge ou d’une calomnie, une tierce personne subit un grave dommage).
+</string>
+
+    <string name="confession_sobriety">
+La confession doit être sobre : il suffit d’avouer les péchés précis, avec leur nombre et leurs circonstances. Il n’est pas utile de faire tout un récit romancé ou de donner des détails inutiles. En particulier en ce qui regarde le 6e et le 9e commandement, il faut garder la pudeur et la réserve. Quand on confesse ses péchés, il ne faut pas chercher à se donner des excuses. Enfin le sacrement de la Pénitence n’est pas le moment pour dire ce qu’on a fait de bien, ou pour parler de ce qui ne regarde pas directement le sacrement : comme on l’a vu avec la définition donnée au début de cet article, on vient au sacrement pour confesser ses péchés, afin d’en obtenir le pardon.
+</string>
+
+    <string name="confession_conclusion">
+Soigner sa confession est un acte d’humilité, et le signe que l’on se reconnaît en vérité tel que l’on est devant Dieu. Apportons-y donc le soin nécessaire, pour qu’à l’aveu de nos misères réponde l’infinie miséricorde du Bon Dieu.
+</string>
+
+    <string name="confession_references">
+↑1 Cela vaut également si on ment, en omettant un détail ou une circonstance qui change complètement la compréhension de l’acte commis.\n↑2 Si après le sacrement de la Pénitence, on se souvient d’un péché mortel non encore confessé, il faut le dire à la prochaine confession.\n↑3 Cette précaution vise à éviter des tentations contre la chasteté, tant pour le pénitent que pour le confesseur.\n↑4 Même si le sacrement de Pénitence est l’occasion d’une certaine direction spirituelle, par les avis et conseils que donne le confesseur, il ne faut pas confondre le sacrement et la direction spirituelle, qui ont deux buts différents.
+</string>
+
+    <string name="confession_source">Source : Claves (claves.org)</string>
+
+    <string name="absolution_title_full">L’absolution</string>
+
+    <string name="absolution_intro">
+Le mot « absolution » vient du verbe latin « absolvere », qui signifie délier, dénouer. Car, comme le dit Saint Thomas d’Aquin, « les péchés sont une sorte de lien », d’entrave, dont la parole du prêtre délie le pénitent.
+</string>
+
+    <string name="absolution_matter_form">
+Tandis que les péchés avoués par le pénitent sont dits être « quasi-matière » du sacrement de Pénitence, « la forme du sacrement de la pénitence, dans laquelle réside principalement sa vertu, est placée dans ces paroles du ministre : “Je t’absous, etc.” ». La forme du sacrement de pénitence doit donc exprimer l’effet du sacrement, qui est le pardon des péchés (« ego te absolvo a peccatis tuis », je vous absous de vos péchés). Saint Thomas fait judicieusement observer que « (…) comme le prêtre n’est que ministre [ou instrument] de l’absolution, il convient d’ajouter à la formule essentielle quelques paroles qui rappellent l’autorité première de Dieu, et de dire : “Je t’absous au nom du Père et du Fils et du Saint-Esprit” (…) ».
+</string>
+
+    <string name="absolution_negative_effects">
+1° le fait d’enlever ou supprimer tous les péchés mortels, avec leur peine éternelle (en pardonnant des péchés mortels, l’absolution délivre par le fait même de leur peine correspondante, à savoir le dam ou la damnation éternelle). Il faut noter que dans l’absolution, Dieu ne met pas simplement les péchés « de côté », de sorte qu’il pourrait nous les réattribuer plus tard ; les péchés sont vraiment et proprement effacés, supprimés. Comme le dit l’Écriture, « de toutes les transgressions [que le pécheur] a commises, on ne se souviendra plus (…) ».\n\n2° le fait d’enlever les péchés véniels. Il faut regretter (au moins implicitement) les péchés véniels pour qu’ils soient pardonnés.\n\n3° le fait de remettre la peine temporelle due pour les péchés, au moins de manière partielle (selon les dispositions du pénitent). C’est pourquoi, même après le sacrement de Confession, le chrétien doit pratiquer les œuvres de pénitence pour continuer d’offrir réparation pour ses péchés.
+</string>
+
+    <string name="absolution_positive_effects">
+1° la restitution de la grâce sanctifiante et de ce qui l’accompagne : les vertus théologales et les autres vertus surnaturelles, ainsi que les dons du Saint-Esprit. Les grâces liées aux caractères sacramentels ou aux sacrements avec une certaine permanence (mariage, et, dans une certaine mesure, l’extrême-onction) revivent également.\n\n2° les mérites des bonnes œuvres passées « revivent ». Par le péché mortel, l’âme perd ses mérites, le droit à la récompense que lui ont donné les bonnes œuvres faites auparavant en état de grâce. Le sacrement de Pénitence fait « revivre » ces mérites ; l’obstacle qui empêche d’obtenir la récompense est ôté.\n\n3° enfin, il y a un secours spécial du sacrement contre les blessures du péché, une « grâce guérissante », qui donne aussi des forces pour ne pas retomber dans l’avenir. Cet aspect « médicinal » du sacrement explique pourquoi l’Église en encourage la réception fréquente. Dieu ne fait pas que pardonner les péchés : il nous donne également des forces pour progresser dans la sainteté.
+</string>
+
+    <string name="absolution_references">
+↑1 Somme Théologique (ST) 3, q. 84, a. 3 ; cf. Pv 5, 22 (cité par Saint Thomas).\n↑2 Cf. Concile de Trente, 14e session (25 novembre 1551), Doctrine sur le sacrement de pénitence, chapitre 3 (DS 1673).\n↑3 ST3, q. 84, a. 3, ad 3\n↑4 Nous rappelons brièvement que pour donner validement l’absolution (hors des cas de danger de mort), un prêtre doit avoir reçu les facultés d’entendre les confessions de l’autorité ecclésiastique compétente. Cf. Code de droit canonique, canon 966.\n↑5 Ez 18, 22\n↑6 Quelqu’un n’aurait pas la volonté de se détacher d’un péché véniel (et donc qui ne le regretterait pas) n’en obtiendrait pas le pardon.\n↑7 Les grâces de ce sacrement durent aussi longtemps que l’état de maladie grave pour lequel il a été administré.
+</string>
+
+    <string name="absolution_source">Source : Claves (claves.org)</string>
+
+    <string name="satisfaction_title_full">La satisfaction</string>
+
+    <string name="satisfaction_intro">
+Le mot « satisfaction » (qui vient du verbe latin satisfacere) signifie le fait d’acquitter une dette, ou d’offrir une réparation. Or, dans tout péché, il y a d’une part l’aversio a Deo (le fait de se détourner de Dieu) et la conversio ad creaturam (le fait de se tourner vers les créatures). C’est pourquoi, parce que le pécheur s’est tourné de manière désordonnée vers la créature, la justice réclame que ce désordre soit réparé par une peine temporelle : « il est juste en effet que celui qui a accordé à sa volonté plus qu’il ne devait, ait à souffrir quelque chose de contraire à sa volonté. C’est ainsi qu’il y aura égalité ».
+</string>
+
+    <string name="satisfaction_objection_1">
+On pourrait objecter d’une part que la Passion du Christ nous a obtenu le pardon de tous les péchés et la remise de toute peine ; d’autre part que Dieu est miséricorde, et qu’il n’est pas nécessaire d’offrir une réparation pour nos péchés quand ils ont été pardonnés.\n\nÀ la première objection, nous répondrons avec saint Thomas : oui, « la passion du Christ est par elle-même suffisante pour obtenir la rémission de toute la dette de peine ». Mais c’est « dans la mesure où l’homme participe à la vertu de la passion du Christ, [qu’]il reçoit aussi l’absolution de la dette de peine ». Or, « dans la pénitence l’homme obtient le bénéfice de la vertu de la passion du Christ selon la mesure de ses actes propres, qui sont la matière de la pénitence, comme l’eau est la matière du baptême, nous l’avons dit. Voilà pourquoi toute la dette de peine n’est pas remise aussitôt par le premier acte de pénitence qui obtient remise de la faute, mais seulement quand tous les actes de pénitence sont accomplis ».
+</string>
+
+    <string name="satisfaction_objection_2">
+À la deuxième objection, nous dirons que la miséricorde de Dieu se manifeste davantage quand il nous donne la possibilité – avec sa grâce, et appuyés sur la réparation infinie offerte par Jésus-Christ – d’offrir réparation et de rétablir l’ordre blessé par le péché, que s’il nous remettait le péché sans nous faire offrir réparation. En effet, la miséricorde, c’est la volonté de remédier à la misère d’autrui. Or, le Bon Dieu manifeste qu’il veut remédier à la misère de sa créature, en lui donnant la possibilité de se conformer à sa Justice, et d’assumer sa responsabilité face à ses actes. Il faut donc offrir une satisfaction, une réparation pour les péchés, même après qu’ils ont été pardonnés.
+</string>
+
+    <string name="satisfaction_validity">
+La satisfaction (ou la « pénitence » imposée par le confesseur), dans le cadre du sacrement de la confession, est donc « la compensation pour la peine temporelle due pour le péché, par les œuvres bonnes et pénales fixées par le confesseur et acceptées volontairement par le pénitent ».\n\nLa satisfaction doit être acceptée par le pénitent pour que l’absolution soit valide : c’est-à-dire que si quelqu’un venait se confesser, sans accepter d’accomplir la pénitence imposée par le confesseur, ses péchés ne seraient pas pardonnés. Mais si la réalisation effective de la pénitence n’est pas nécessaire à la validité du sacrement (c’est-à-dire qu’à quelqu’un qui oublierait de faire sa pénitence, les péchés seraient néanmoins pardonnés), son absence rend le sacrement incomplet, et l’âme perd de nombreuses grâces.\n\nPourquoi ? Parce que la satisfaction, étant une partie du sacrement, en partage donc l’efficacité sacramentelle. Elle est donc bien plus efficace que les autres pénitences que le fidèle s’impose librement ; elle répare plus efficacement nos péchés. De plus, la pénitence imposée par le confesseur nous aide à comprendre que le péché est un mal, qui appelle une peine, et nous rend donc plus vigilants pour ne pas retomber dans le péché. La satisfaction a également un effet médicinal, elle nous aide à corriger nos mauvaises habitudes et à développer les bonnes. Enfin, elle rend l’âme conforme au Christ, en tant qu’il a offert satisfaction pour nos péchés.
+</string>
+
+    <string name="satisfaction_conclusion">
+Accomplissons donc nos pénitences sacramentelles avec esprit de foi et gratitude, conscients de contribuer à la réalisation de la justice et de la miséricorde de Dieu en nous et autour de nous. Et donnons une place aux œuvres de pénitence dans notre vie, conscients que nous devons porter de dignes fruits de pénitence (cf. Lc 3, 8), pour l’honneur de Dieu et le salut de nos âmes.
+</string>
+
+    <string name="satisfaction_references">
+↑1 Totalement, c’est le péché mortel ; le péché véniel ne nous détourne pas de Dieu mais ralentit notre marche vers lui.\n↑2 Saint Thomas d’Aquin, Somme théologique (ST), tertia pars, q. 86, a. 4\n↑3 C’est-à-dire, la peine qui est due (d’où le mot « dette ») en raison du péché commis.\n↑4 ST, 3, q. 86, a. 4, ad 3\n↑5 Cf. concile de Trente, 6e session, 13 janvier 1547, 30e canon sur la justification, DS 1580.\n↑6 Prümmer, Manuale theologiae moralis, t. 3, p. 270.
+</string>
+
+    <string name="satisfaction_source">Source : Claves (claves.org)</string>
+
+    <string name="offline_message">Pas de connexion Internet</string>
+    <string name="refresh">Actualiser</string>
+
+    <string name="hard_reset_title">Réinitialisation complète</string>
+    <string name="hard_reset_description">Vide tous les caches locaux</string>
+    <string name="confirm_hard_reset">Confirmer la réinitialisation ?</string>
+    <string name="hard_reset_warning">Toutes les données mises en cache seront supprimées.</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+
+    <!-- Status Banner / Offline -->
+    <string name="offline_fallback_message">Mode hors-ligne : affichage des données locales</string>
+    <string name="zoom_to_see_more_churches">Zoomez pour charger davantage d’églises</string>
+    <string name="empty_zone_today">Aucune confession aujourd\'hui dans cette zone</string>
+    <string name="empty_zone_tomorrow">Aucune confession demain dans cette zone</string>
+    <string name="empty_zone_all">Aucune église dans cette zone</string>
+    <string name="filter_applied_today">Affichage des confessions du jour</string>
+    <string name="filter_applied_tomorrow">Affichage des confessions de demain</string>
+    <string name="filter_applied_all">Affichage de toutes les églises, avec ou sans horaires</string>
+    <string name="location_not_found">Lieu non trouvé : \"%1$s\"</string>
+    <string name="search_error_generic">Erreur de recherche</string>
+    <string name="empty_search_today">Aucune confession aujourd\'hui dans \"%1$s\"</string>
+    <string name="empty_search_tomorrow">Aucune confession demain dans \"%1$s\"</string>
+    <string name="empty_search_all">Aucune église dans \"%1$s\"</string>
+    <string name="empty_nearby_search_today">Aucune confession aujourd\'hui près de \"%1$s\"</string>
+    <string name="empty_nearby_search_tomorrow">Aucune confession demain près de \"%1$s\"</string>
+    <string name="empty_nearby_search_all">Aucune église près de \"%1$s\"</string>
+    <string name="zoom_more_results">Zoomez pour plus de resultats</string>
+
+    <!-- Detail screen hardcoded translations -->
+    <string name="loading_text">Chargement...</string>
+    <string name="navigate_to_church">S\'y rendre (Maps, CityMapper ou autre)</string>
+    <string name="error_no_map_app">Aucune application de carte disponible</string>
+    <string name="error_no_browser_app">Aucune application disponible pour ouvrir ce lien</string>
+    <string name="error_no_navigation_app">Aucune application de navigation disponible</string>
+    <string name="more_info_website">Consultez confessio.fr pour plus d\'informations</string>
+
+</resources>
