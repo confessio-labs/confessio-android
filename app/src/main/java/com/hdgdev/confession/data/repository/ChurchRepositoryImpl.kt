@@ -229,6 +229,13 @@ class ChurchRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun clearLocalCache() {
+        memoryCache.clear()
+        churchCache.clear()
+        churchDetailsCache.clear()
+        Log.d(TAG, "All local caches cleared")
+    }
+
     private suspend fun fetchSearchChurches(
         latitude: Double?,
         longitude: Double?,

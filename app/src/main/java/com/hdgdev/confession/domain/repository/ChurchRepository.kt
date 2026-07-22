@@ -35,4 +35,6 @@ interface ChurchRepository {
         hourMin: Int = 0,
         hourMax: Int = 1439
     ): List<Church>
+
+    suspend fun clearLocalCache()
 }

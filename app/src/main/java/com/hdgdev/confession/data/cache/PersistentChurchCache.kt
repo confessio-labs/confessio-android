@@ -41,7 +41,7 @@ class PersistentChurchCache @Inject constructor(
                 timestamp = now
             )
         }
-        churchDao.insertAll(entities)
+        churchDao.replaceForKey(key, entities)
     }
 
     override suspend fun clear() {
