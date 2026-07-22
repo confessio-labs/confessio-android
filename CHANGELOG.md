@@ -25,6 +25,4 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 - Clarification dans le `README.md` de la transmission des requêtes de recherche et des coordonnées GPS arrondies à `confessio.fr` (P0-02).
 - Correction de l'annulation des coroutines (P1-01) dans `MapSearchDelegate` et `ChurchDetailViewModel` via la propagation stricte de `CancellationException` et un compteur de génération d'état.
 - Correction de la gestion de géolocalisation (P1-02) : Paris (`DEFAULT_MAP_CENTER`) n'est plus attribué à `userLocation` en cas de permission refusée ou d'absence de fix GPS.
-
-### À venir dans la suite de la release
-- Découpage de `MapFirstViewModel` et contrôleur MapLibre.
+- Stabilisation de l'intégration MapLibre (P1-05 & P2-06) : utilisation de `rememberUpdatedState` pour sécuriser les callbacks de composition et suppression des logs verbeux par église lors de la reconstruction GeoJSON.

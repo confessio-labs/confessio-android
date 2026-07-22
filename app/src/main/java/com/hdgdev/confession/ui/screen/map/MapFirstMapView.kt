@@ -104,6 +104,12 @@ fun MapFirstMapView(
     onMapClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val currentOnChurchClick by rememberUpdatedState(onChurchClick)
+    val currentOnMapClick by rememberUpdatedState(onMapClick)
+    val currentOnMapBoundsChanged by rememberUpdatedState(onMapBoundsChanged)
+    val currentOnCameraStateChanged by rememberUpdatedState(onCameraStateChanged)
+    val currentOnRecentered by rememberUpdatedState(onRecentered)
+
     val mapView = rememberMapViewWithLifecycle()
     val mapState = remember { MapState() }
     val density = LocalDensity.current
@@ -160,7 +166,7 @@ fun MapFirstMapView(
                             val bounds = map.projection.visibleRegion.latLngBounds
                             val cameraPos = map.cameraPosition
 
-                            onCameraStateChanged(
+                            currentOnCameraStateChanged(
                                 CameraState(
                                     latitude = cameraPos.target?.latitude ?: Double.NaN,
                                     longitude = cameraPos.target?.longitude ?: Double.NaN,
@@ -168,7 +174,7 @@ fun MapFirstMapView(
                                 )
                             )
 
-                            onMapBoundsChanged(
+                            currentOnMapBoundsChanged(
                                 bounds.latitudeSouth,
                                 bounds.longitudeWest,
                                 bounds.latitudeNorth,
@@ -181,8 +187,8 @@ fun MapFirstMapView(
                                 map = map,
                                 clickLatLng = latLng,
                                 mapState = mapState,
-                                onChurchClick = onChurchClick,
-                                onMapClick = onMapClick
+                                onChurchClick = currentOnChurchClick,
+                                onMapClick = currentOnMapClick
                             )
                         }
 
@@ -193,7 +199,7 @@ fun MapFirstMapView(
                         mapState.currentSelectedChurchSignature = selectedChurch.selectedChurchSignature()
 
                         val initialBounds = map.projection.visibleRegion.latLngBounds
-                        onMapBoundsChanged(
+                        currentOnMapBoundsChanged(
                             initialBounds.latitudeSouth,
                             initialBounds.longitudeWest,
                             initialBounds.latitudeNorth,
@@ -571,9 +577,8 @@ private fun updateChurchSource(style: Style, churches: List<Church>) {
                         }
                     )
                     church.nextConfessionStart?.toShortPreviewLabel()?.let { label ->
-                        Log.d(TAG, "Church: ${church.name}, nextConfessionStart: ${church.nextConfessionStart}, label: $label")
                         addStringProperty("next_confession_label", label)
-                    } ?: Log.d(TAG, "Church: ${church.name} has null nextConfessionStart")
+                    }
                 }
             }
         )
