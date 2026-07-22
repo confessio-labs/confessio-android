@@ -75,7 +75,4 @@ Les contributions (retours d'UI, corrections de bugs, traductions) sont les bien
 
 ## 📄 Licence
 
-Ce projet est sous licence **MIT**. Voir le fichier [LICENSE](LICENSE) pour plus de détails. 
-
-* **versionCode :** `20260719`
-* **versionName :** `1.0.0`
+Ce projet est sous licence **MIT**. Voir le fichier [LICENSE](LICENSE) pour plus de détails.

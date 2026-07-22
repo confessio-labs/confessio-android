@@ -15,8 +15,8 @@ android {
         applicationId = "com.hdgdev.confession"
         minSdk = 31
         targetSdk = 36
-        versionCode = 20260720
-        versionName = "1.0.0"
+        versionCode = 20260727
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

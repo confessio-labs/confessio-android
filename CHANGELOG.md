@@ -5,7 +5,7 @@ Toutes les modifications notables apportées à ce projet seront documentées da
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
-## [Unreleased] - 2.1.0
+## [1.1.0] - 2026-07-27
 
 ### Ajouté
 - Initialisation du système de logs et du `CHANGELOG.md`.
