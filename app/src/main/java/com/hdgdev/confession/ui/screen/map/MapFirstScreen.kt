@@ -80,8 +80,6 @@ fun MapFirstScreen(
                 loadUserLocation(context, locationClient) { lat, lng ->
                     userLocation = lat to lng
                 }
-            } else {
-                userLocation = com.hdgdev.confession.util.GeographyConstants.PARIS_LAT to com.hdgdev.confession.util.GeographyConstants.PARIS_LNG
             }
         }
     )
@@ -92,8 +90,6 @@ fun MapFirstScreen(
             loadUserLocation(context, locationClient) { lat, lng ->
                 userLocation = lat to lng
             }
-        } else {
-            permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
         }
     }
 
@@ -245,7 +241,6 @@ private fun loadUserLocation(
     if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) !=
         PackageManager.PERMISSION_GRANTED
     ) {
-        onSuccess(com.hdgdev.confession.util.GeographyConstants.PARIS_LAT, com.hdgdev.confession.util.GeographyConstants.PARIS_LNG)
         return
     }
 
@@ -253,11 +248,6 @@ private fun loadUserLocation(
         ?.addOnSuccessListener { location ->
             if (location != null) {
                 onSuccess(location.latitude, location.longitude)
-            } else {
-                onSuccess(com.hdgdev.confession.util.GeographyConstants.PARIS_LAT, com.hdgdev.confession.util.GeographyConstants.PARIS_LNG)
             }
-        }
-        ?.addOnFailureListener {
-            onSuccess(com.hdgdev.confession.util.GeographyConstants.PARIS_LAT, com.hdgdev.confession.util.GeographyConstants.PARIS_LNG)
         }
 }

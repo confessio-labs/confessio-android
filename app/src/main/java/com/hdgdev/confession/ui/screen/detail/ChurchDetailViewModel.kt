@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.hdgdev.confession.domain.model.ChurchDetails
 import com.hdgdev.confession.domain.usecase.GetChurchDetailsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -28,6 +29,8 @@ class ChurchDetailViewModel @Inject constructor(
                 _uiState.value = ChurchDetailUiState.Success(details)
             } catch (e: IllegalArgumentException) {
                 _uiState.value = ChurchDetailUiState.Error("Identifiant d'église invalide")
+            } catch (cancellation: CancellationException) {
+                throw cancellation
             } catch (e: Exception) {
                 _uiState.value = ChurchDetailUiState.Error(e.message ?: "Erreur inconnue")
             }
