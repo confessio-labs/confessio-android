@@ -3,6 +3,7 @@ package com.hdgdev.confession.data.cache
 import com.hdgdev.confession.domain.model.Church
 
 interface ChurchCache {
+    suspend fun getEntry(key: String): CacheEntry<List<Church>>?
     suspend fun get(key: String): List<Church>?
     suspend fun put(key: String, churches: List<Church>)
     suspend fun clear()

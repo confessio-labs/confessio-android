@@ -6,16 +6,22 @@ import com.hdgdev.confession.data.db.entity.toDomain
 import com.hdgdev.confession.domain.model.Church
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.math.round
 
 @Singleton
 class PersistentChurchCache @Inject constructor(
     private val churchDao: ChurchDao
 ) : ChurchCache {
 
-    override suspend fun get(key: String): List<Church>? {
+    override suspend fun getEntry(key: String): CacheEntry<List<Church>>? {
         val cached = churchDao.getChurchesByCacheKey(key)
-        return if (cached.isEmpty()) null else cached.map { it.toDomain() }
+        if (cached.isEmpty()) return null
+        val churches = cached.map { it.toDomain() }
+        val oldestTimestamp = cached.minOf { it.timestamp }
+        return CacheEntry(data = churches, timestamp = oldestTimestamp)
+    }
+
+    override suspend fun get(key: String): List<Church>? {
+        return getEntry(key)?.data
     }
 
     override suspend fun put(key: String, churches: List<Church>) {

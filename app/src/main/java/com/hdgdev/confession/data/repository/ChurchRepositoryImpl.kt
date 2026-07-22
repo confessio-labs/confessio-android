@@ -2,19 +2,22 @@ package com.hdgdev.confession.data.repository
 
 import android.util.Log
 import com.hdgdev.confession.data.api.NinjaApiService
+import com.hdgdev.confession.data.cache.CachePolicy
 import com.hdgdev.confession.data.cache.ChurchCache
 import com.hdgdev.confession.data.cache.ChurchDetailsCache
 import com.hdgdev.confession.data.cache.MemoryChurchCache
-import com.hdgdev.confession.data.model.AutocompleteItem
 import com.hdgdev.confession.data.model.toDomain
 import com.hdgdev.confession.domain.model.Church
 import com.hdgdev.confession.domain.model.ChurchDetails
 import com.hdgdev.confession.domain.model.ChurchSearchResult
 import com.hdgdev.confession.domain.model.AutocompleteSearchResult
 import com.hdgdev.confession.domain.model.ChurchSearchResultSource
+import com.hdgdev.confession.domain.model.DataFreshness
 import com.hdgdev.confession.domain.repository.ChurchRepository
+import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 import java.util.UUID
+import kotlin.math.round
 
 private const val TAG = "ChurchRepository"
 
@@ -37,12 +40,20 @@ class ChurchRepositoryImpl @Inject constructor(
         hourMin: Int,
         hourMax: Int
     ): ChurchSearchResult {
-        val memoryKey = if (minLat != null && minLng != null && maxLat != null && maxLng != null) {
+        val roundedLat = latitude.roundGps(3)
+        val roundedLng = longitude.roundGps(3)
+        val roundedMinLat = minLat.roundGps(3)
+        val roundedMinLng = minLng.roundGps(3)
+        val roundedMaxLat = maxLat.roundGps(3)
+        val roundedMaxLng = maxLng.roundGps(3)
+        val now = System.currentTimeMillis()
+
+        val memoryKey = if (roundedMinLat != null && roundedMinLng != null && roundedMaxLat != null && roundedMaxLng != null) {
             memoryCache.generateBoundsKey(
-                minLat = minLat,
-                minLng = minLng,
-                maxLat = maxLat,
-                maxLng = maxLng,
+                minLat = roundedMinLat,
+                minLng = roundedMinLng,
+                maxLat = roundedMaxLat,
+                maxLng = roundedMaxLng,
                 dateFilter = dateFilter,
                 hourMin = hourMin,
                 hourMax = hourMax
@@ -57,45 +68,47 @@ class ChurchRepositoryImpl @Inject constructor(
                     Log.d(TAG, "Memory cache HIT: ${cached.size} churches")
                     return ChurchSearchResult(
                         churches = cached,
-                        source = ChurchSearchResultSource.MEMORY_CACHE
+                        source = ChurchSearchResultSource.MEMORY_CACHE,
+                        freshness = DataFreshness.FRESH
                     )
                 }
             }
         }
 
         val persistentKey = churchCache.generateKey(
-            latitude = latitude,
-            longitude = longitude,
-            minLat = minLat,
-            minLng = minLng,
-            maxLat = maxLat,
-            maxLng = maxLng,
+            latitude = roundedLat,
+            longitude = roundedLng,
+            minLat = roundedMinLat,
+            minLng = roundedMinLng,
+            maxLat = roundedMaxLat,
+            maxLng = roundedMaxLng,
             dateFilter = dateFilter,
             hourMin = hourMin,
             hourMax = hourMax
         )
 
-        if (!forceRefresh) {
-            churchCache.get(persistentKey)?.let { cached ->
-                Log.d(TAG, "Persistent cache HIT: ${cached.size} churches")
-                memoryKey?.let { memoryCache.putChurches(it, cached) }
-                return ChurchSearchResult(
-                    churches = cached,
-                    source = ChurchSearchResultSource.PERSISTENT_CACHE
-                )
-            }
+        val persistentEntry = churchCache.getEntry(persistentKey)
+
+        if (!forceRefresh && persistentEntry != null && persistentEntry.isFresh(now, CachePolicy.MapSearch.PERSISTENT_FRESH_TTL_MS)) {
+            Log.d(TAG, "Persistent cache FRESH HIT: ${persistentEntry.data.size} churches")
+            memoryKey?.let { memoryCache.putChurches(it, persistentEntry.data) }
+            return ChurchSearchResult(
+                churches = persistentEntry.data,
+                source = ChurchSearchResultSource.PERSISTENT_CACHE,
+                freshness = DataFreshness.FRESH
+            )
         }
 
-        Log.d(TAG, "Cache MISS - Fetching from API")
+        Log.d(TAG, "Cache MISS or STALE - Fetching from API")
 
         try {
             val primaryResult = fetchSearchChurches(
-                latitude = latitude,
-                longitude = longitude,
-                minLat = minLat,
-                minLng = minLng,
-                maxLat = maxLat,
-                maxLng = maxLng,
+                latitude = roundedLat,
+                longitude = roundedLng,
+                minLat = roundedMinLat,
+                minLng = roundedMinLng,
+                maxLat = roundedMaxLat,
+                maxLng = roundedMaxLng,
                 dateFilter = dateFilter,
                 hourMin = hourMin,
                 hourMax = hourMax
@@ -111,22 +124,39 @@ class ChurchRepositoryImpl @Inject constructor(
                 )
             }
 
-            return primaryResult
+            return primaryResult.copy(freshness = DataFreshness.FRESH)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (e: Exception) {
             Log.w(TAG, "API fetch failed, attempting local fallback", e)
-            if (minLat != null && minLng != null && maxLat != null && maxLng != null) {
-                val allCached = churchCache.getAll(dateFilter)
-                val filtered = allCached.filter { church ->
-                    church.latitude >= minLat && church.latitude <= maxLat &&
-                    church.longitude >= minLng && church.longitude <= maxLng
-                }
-                Log.d(TAG, "Offline fallback: found ${filtered.size} churches in bounds from local cache")
+
+            if (persistentEntry != null && persistentEntry.isStaleValid(now, CachePolicy.MapSearch.PERSISTENT_STALE_MAX_TTL_MS)) {
+                Log.d(TAG, "Persistent cache STALE FALLBACK: ${persistentEntry.data.size} churches")
+                memoryKey?.let { memoryCache.putChurches(it, persistentEntry.data) }
                 return ChurchSearchResult(
-                    churches = filtered,
-                    aggregations = emptyList(),
-                    source = ChurchSearchResultSource.PERSISTENT_CACHE
+                    churches = persistentEntry.data,
+                    source = ChurchSearchResultSource.PERSISTENT_CACHE,
+                    freshness = DataFreshness.STALE
                 )
             }
+
+            if (roundedMinLat != null && roundedMinLng != null && roundedMaxLat != null && roundedMaxLng != null) {
+                val allCached = churchCache.getAll(dateFilter)
+                val filtered = allCached.filter { church ->
+                    church.latitude >= roundedMinLat && church.latitude <= roundedMaxLat &&
+                    church.longitude >= roundedMinLng && church.longitude <= roundedMaxLng
+                }
+                if (filtered.isNotEmpty()) {
+                    Log.d(TAG, "Offline fallback: found ${filtered.size} churches in bounds from local cache")
+                    return ChurchSearchResult(
+                        churches = filtered,
+                        aggregations = emptyList(),
+                        source = ChurchSearchResultSource.PERSISTENT_CACHE,
+                        freshness = DataFreshness.STALE
+                    )
+                }
+            }
+
             throw e
         }
     }
@@ -137,20 +167,32 @@ class ChurchRepositoryImpl @Inject constructor(
             return it
         }
 
-        churchDetailsCache.get(churchId)?.let {
-            Log.d(TAG, "Persistent cache HIT for details: $churchId")
-            memoryCache.putChurchDetails(churchId, it)
-            return it
+        val now = System.currentTimeMillis()
+        val persistentEntry = churchDetailsCache.getEntry(churchId)
+
+        if (persistentEntry != null && persistentEntry.isFresh(now, CachePolicy.Details.PERSISTENT_FRESH_TTL_MS)) {
+            Log.d(TAG, "Persistent cache FRESH HIT for details: $churchId")
+            memoryCache.putChurchDetails(churchId, persistentEntry.data)
+            return persistentEntry.data
         }
 
         Log.d(TAG, "Cache MISS for details - Fetching from API: $churchId")
 
-        val details = apiService.getChurchDetails(churchId).toDomain()
-
-        churchDetailsCache.put(churchId, details)
-        memoryCache.putChurchDetails(churchId, details)
-
-        return details
+        try {
+            val details = apiService.getChurchDetails(churchId).toDomain()
+            churchDetailsCache.put(churchId, details)
+            memoryCache.putChurchDetails(churchId, details)
+            return details
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (e: Exception) {
+            if (persistentEntry != null && persistentEntry.isStaleValid(now, CachePolicy.Details.PERSISTENT_STALE_MAX_TTL_MS)) {
+                Log.d(TAG, "Persistent cache STALE FALLBACK for details: $churchId")
+                memoryCache.putChurchDetails(churchId, persistentEntry.data)
+                return persistentEntry.data
+            }
+            throw e
+        }
     }
 
     override suspend fun autocomplete(
@@ -160,8 +202,8 @@ class ChurchRepositoryImpl @Inject constructor(
     ): List<AutocompleteSearchResult> {
         return apiService.autocomplete(
             query = query.trim(),
-            latitude = latitude,
-            longitude = longitude
+            latitude = latitude.roundGps(3),
+            longitude = longitude.roundGps(3)
         ).map { it.toDomain() }
     }
 
@@ -198,7 +240,7 @@ class ChurchRepositoryImpl @Inject constructor(
         hourMin: Int,
         hourMax: Int
     ): ChurchSearchResult {
-        val result = apiService.searchChurches(
+        val searchResponse = apiService.searchChurches(
             latitude = latitude,
             longitude = longitude,
             minLat = minLat,
@@ -210,12 +252,34 @@ class ChurchRepositoryImpl @Inject constructor(
             hourMax = hourMax
         )
 
+        val churches = searchResponse.churches.map { churchOut ->
+            churchOut.toDomain(
+                hasMatchingConfession = if (dateFilter != null) {
+                    true
+                } else {
+                    churchOut.events.isNotEmpty()
+                }
+            )
+        }
+
+        val aggregations = searchResponse.aggregations.map { aggregationOut ->
+            aggregationOut.toDomain()
+        }
+
         return ChurchSearchResult(
-            churches = result.churches.map { churchOut ->
-                churchOut.toDomain(hasMatchingConfession = churchOut.events.isNotEmpty())
-            },
-            aggregations = result.aggregations.map { it.toDomain() },
-            source = ChurchSearchResultSource.NETWORK
+            churches = churches,
+            aggregations = aggregations,
+            source = ChurchSearchResultSource.NETWORK,
+            freshness = DataFreshness.FRESH
         )
+    }
+
+    private fun Double?.roundGps(decimals: Int = 3): Double? {
+        if (this == null) return null
+        val factor = when (decimals) {
+            2 -> 100.0
+            else -> 1000.0
+        }
+        return round(this * factor) / factor
     }
 }

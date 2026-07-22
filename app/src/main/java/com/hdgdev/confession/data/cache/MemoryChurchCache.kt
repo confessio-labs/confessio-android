@@ -23,9 +23,9 @@ class MemoryChurchCache @Inject constructor() {
         private const val CHURCH_LIST_CACHE_SIZE = 20
         private const val CHURCH_DETAILS_CACHE_SIZE = 50
 
-        // TTL en millisecondes (5 minutes pour les listes, 30 minutes pour les détails)
-        private const val CHURCH_LIST_TTL_MS = 5 * 60 * 1000L
-        private const val CHURCH_DETAILS_TTL_MS = 30 * 60 * 1000L
+        // TTL en millisecondes issus de CachePolicy (1h pour les listes, 30 min pour les détails)
+        private val CHURCH_LIST_TTL_MS = CachePolicy.MapSearch.MEMORY_TTL_MS
+        private val CHURCH_DETAILS_TTL_MS = CachePolicy.Details.MEMORY_TTL_MS
     }
 
     // Cache pour les listes d'églises (par clé de bounds/recherche)

@@ -12,8 +12,14 @@ import javax.inject.Singleton
 class PersistentChurchDetailsCache @Inject constructor(
     private val dao: ChurchDetailsDao
 ) : ChurchDetailsCache {
+
+    override suspend fun getEntry(churchId: UUID): CacheEntry<ChurchDetails>? {
+        val cached = dao.getChurchDetails(churchId.toString()) ?: return null
+        return CacheEntry(data = cached.toDomain(), timestamp = cached.timestamp)
+    }
+
     override suspend fun get(churchId: UUID): ChurchDetails? {
-        return dao.getChurchDetails(churchId.toString())?.toDomain()
+        return getEntry(churchId)?.data
     }
 
     override suspend fun put(churchId: UUID, details: ChurchDetails) {
