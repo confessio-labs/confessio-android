@@ -64,6 +64,11 @@ fun MapFirstScreen(
         NetworkUtils.observeOnlineState(context)
     }.collectAsStateWithLifecycle(initialValue = remember(context) { NetworkUtils.hasNetworkConnection(context) })
 
+    androidx.activity.compose.BackHandler(enabled = uiState.search.isSearchBarVisible) {
+        focusManager.clearFocus()
+        viewModel.toggleSearchBarVisibility()
+    }
+
     var locationClient by remember { mutableStateOf<FusedLocationProviderClient?>(null) }
     var userLocation by remember { mutableStateOf<Pair<Double, Double>?>(null) }
 

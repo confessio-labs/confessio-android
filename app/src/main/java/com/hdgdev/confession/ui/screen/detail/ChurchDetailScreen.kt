@@ -60,7 +60,7 @@ fun ChurchDetailScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 }
             )
@@ -71,6 +71,7 @@ fun ChurchDetailScreen(
             is ChurchDetailUiState.Error -> ErrorScreen(state.message, paddingValues)
             is ChurchDetailUiState.Success -> ChurchDetailContent(
                 details = state.details,
+                freshness = state.freshness,
                 onOpenMap = {
                     val church = state.details.church
                     val success = com.hdgdev.confession.ui.navigation.ExternalNavigator.openDirections(

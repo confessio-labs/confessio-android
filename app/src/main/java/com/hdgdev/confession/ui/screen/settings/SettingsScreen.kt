@@ -46,6 +46,19 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     var showDialog by remember { mutableStateOf(false) }
+    val resetState by viewModel.resetState.collectAsStateWithLifecycle()
+
+    androidx.compose.runtime.LaunchedEffect(resetState) {
+        when (val state = resetState) {
+            is ResetState.Success -> {
+                android.widget.Toast.makeText(context, context.getString(R.string.hard_reset_success), android.widget.Toast.LENGTH_SHORT).show()
+            }
+            is ResetState.Error -> {
+                android.widget.Toast.makeText(context, state.message, android.widget.Toast.LENGTH_SHORT).show()
+            }
+            else -> {}
+        }
+    }
 
     if (showDialog) {
         AlertDialog(
@@ -78,7 +91,7 @@ fun SettingsScreen(
                 title = { Text(stringResource(R.string.settings)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 }
             )
@@ -137,9 +150,9 @@ fun SettingsScreen(
                         putExtra(Intent.EXTRA_SUBJECT, "[Confession App] Retour utilisateur")
                     }
                     runCatching {
-                        context.startActivity(Intent.createChooser(intent, "Envoyer un e-mail"))
+                        context.startActivity(Intent.createChooser(intent, context.getString(R.string.send_email_chooser)))
                     }.onFailure {
-                        android.widget.Toast.makeText(context, "Aucune application d'e-mail disponible", android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(context, context.getString(R.string.error_no_email_app), android.widget.Toast.LENGTH_SHORT).show()
                     }
                 }
             )

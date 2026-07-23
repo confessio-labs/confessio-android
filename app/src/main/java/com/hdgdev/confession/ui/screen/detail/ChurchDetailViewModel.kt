@@ -21,7 +21,13 @@ class ChurchDetailViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<ChurchDetailUiState>(ChurchDetailUiState.Loading)
     val uiState: StateFlow<ChurchDetailUiState> = _uiState
 
+    private var loadedChurchId: String? = null
+
     fun loadChurchDetails(churchIdString: String) {
+        if (loadedChurchId == churchIdString && _uiState.value is ChurchDetailUiState.Success) {
+            return
+        }
+        loadedChurchId = churchIdString
         viewModelScope.launch {
             _uiState.value = ChurchDetailUiState.Loading
             try {

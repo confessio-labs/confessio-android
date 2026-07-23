@@ -33,7 +33,7 @@ fun ExaminationConscienceScreen(
                 title = { Text(stringResource(R.string.examination_of_conscience)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 }
             )
