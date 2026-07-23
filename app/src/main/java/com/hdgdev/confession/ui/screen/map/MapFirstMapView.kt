@@ -274,7 +274,7 @@ fun MapFirstMapView(
 private class MapState {
     var map: MapLibreMap? = null
     var style: Style? = null
-    var isReady: Boolean = false
+    var isReady: Boolean by androidx.compose.runtime.mutableStateOf(false)
     var churchById: Map<UUID, Church> = emptyMap()
     var currentChurchSignature: Int = 0
     var currentSelectedChurchSignature: Int? = null

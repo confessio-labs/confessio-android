@@ -161,9 +161,17 @@ class ChurchRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getChurchDetails(churchId: UUID): ChurchDetails {
+        return getChurchDetailsResult(churchId).details
+    }
+
+    override suspend fun getChurchDetailsResult(churchId: UUID): com.hdgdev.confession.domain.model.ChurchDetailsResult {
         memoryCache.getChurchDetails(churchId)?.let {
             Log.d(TAG, "Memory cache HIT for details: $churchId")
-            return it
+            return com.hdgdev.confession.domain.model.ChurchDetailsResult(
+                details = it,
+                source = ChurchSearchResultSource.MEMORY_CACHE,
+                freshness = DataFreshness.FRESH
+            )
         }
 
         val now = System.currentTimeMillis()
@@ -172,7 +180,11 @@ class ChurchRepositoryImpl @Inject constructor(
         if (persistentEntry != null && persistentEntry.isFresh(now, CachePolicy.Details.PERSISTENT_FRESH_TTL_MS)) {
             Log.d(TAG, "Persistent cache FRESH HIT for details: $churchId")
             memoryCache.putChurchDetails(churchId, persistentEntry.data)
-            return persistentEntry.data
+            return com.hdgdev.confession.domain.model.ChurchDetailsResult(
+                details = persistentEntry.data,
+                source = ChurchSearchResultSource.PERSISTENT_CACHE,
+                freshness = DataFreshness.FRESH
+            )
         }
 
         Log.d(TAG, "Cache MISS for details - Fetching from API: $churchId")
@@ -181,13 +193,21 @@ class ChurchRepositoryImpl @Inject constructor(
             val details = apiService.getChurchDetails(churchId).toDomain()
             churchDetailsCache.put(churchId, details)
             memoryCache.putChurchDetails(churchId, details)
-            return details
+            return com.hdgdev.confession.domain.model.ChurchDetailsResult(
+                details = details,
+                source = ChurchSearchResultSource.NETWORK,
+                freshness = DataFreshness.FRESH
+            )
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (e: java.io.IOException) {
             if (persistentEntry != null && persistentEntry.isStaleValid(now, CachePolicy.Details.PERSISTENT_STALE_MAX_TTL_MS)) {
                 Log.d(TAG, "Persistent cache STALE FALLBACK for details: $churchId")
-                return persistentEntry.data
+                return com.hdgdev.confession.domain.model.ChurchDetailsResult(
+                    details = persistentEntry.data,
+                    source = ChurchSearchResultSource.PERSISTENT_CACHE,
+                    freshness = DataFreshness.STALE
+                )
             }
             throw e
         }

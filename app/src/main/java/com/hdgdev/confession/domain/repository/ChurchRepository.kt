@@ -22,6 +22,7 @@ interface ChurchRepository {
     ): ChurchSearchResult
 
     suspend fun getChurchDetails(churchId: UUID): ChurchDetails
+    suspend fun getChurchDetailsResult(churchId: UUID): com.hdgdev.confession.domain.model.ChurchDetailsResult
 
     suspend fun autocomplete(
         query: String,

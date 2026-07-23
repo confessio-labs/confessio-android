@@ -32,3 +32,9 @@ data class ChurchSearchResult(
     val isCompleteForBounds: Boolean
         get() = aggregations.isEmpty()
 }
+
+data class ChurchDetailsResult(
+    val details: ChurchDetails,
+    val source: ChurchSearchResultSource = ChurchSearchResultSource.NETWORK,
+    val freshness: DataFreshness = DataFreshness.FRESH
+)
