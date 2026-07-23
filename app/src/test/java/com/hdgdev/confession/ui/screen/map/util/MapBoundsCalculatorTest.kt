@@ -75,12 +75,10 @@ class MapBoundsCalculatorTest {
             id = UUID.randomUUID(),
             name = "Test Church",
             address = "Test Address",
-            zipCode = "75001",
+            zipcode = "75001",
             city = "Paris",
             latitude = latitude,
-            longitude = longitude,
-            todaySchedules = emptyList(),
-            tomorrowSchedules = emptyList()
+            longitude = longitude
         )
     }
 }

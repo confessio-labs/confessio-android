@@ -24,6 +24,7 @@ fun MapFloatingLocationButton(
     isSearchBarVisible: Boolean,
     onToggleSearchBar: () -> Unit,
     onRecenterMap: (Double, Double) -> Unit,
+    onLocationButtonClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -60,7 +61,7 @@ fun MapFloatingLocationButton(
             onClick = {
                 userLocation?.let { (lat, lng) ->
                     onRecenterMap(lat, lng)
-                }
+                } ?: onLocationButtonClick()
             },
             expanded = false,
             text = { },

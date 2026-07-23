@@ -201,6 +201,16 @@ fun MapFirstScreen(
                         viewModel.toggleSearchBarVisibility()
                     },
                     onRecenterMap = viewModel::requestRecenterMap,
+                    onLocationButtonClick = {
+                        if (LocationHelper.hasLocationPermission(context)) {
+                            loadUserLocation(context, locationClient) { lat, lng ->
+                                userLocation = lat to lng
+                                viewModel.requestRecenterMap(lat, lng)
+                            }
+                        } else {
+                            permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                        }
+                    },
                     modifier = Modifier.align(Alignment.BottomEnd)
                 )
 
