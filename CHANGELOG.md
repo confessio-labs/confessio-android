@@ -36,5 +36,6 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 - Protection contre les crashes `ClassCastException` dans `Theme.kt` via le déballage récursif de `ContextWrapper`.
 - Prise en charge des UUIDs en majuscules dans `UrlUtils` avec `RegexOption.IGNORE_CASE`.
 - Assignation explicite de `Dispatchers.Default` à l'application `CoroutineScope` dans `CoroutineModule`.
+- Localisation dynamique des étiquettes de la carte MapLibre (villes, régions, pays) en français (`name_fr` / `name:fr` / `name`) à la place des noms en anglais par défaut.
 - Clarification dans le `README.md` de la transmission des requêtes de recherche et des coordonnées GPS arrondies à `confessio.fr`.
 - Correction de l'annulation des coroutines dans `MapSearchDelegate` et `ChurchDetailViewModel` via la propagation stricte de `CancellationException`.

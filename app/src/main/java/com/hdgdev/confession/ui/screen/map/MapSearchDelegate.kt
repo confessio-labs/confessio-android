@@ -331,9 +331,9 @@ class MapSearchDelegate(
 
     private fun emptySearchMessage(currentMode: ConfessionFilterMode, locationLabel: String): Pair<Int, List<Any>> {
         return when (currentMode) {
-            ConfessionFilterMode.TODAY -> Pair(com.hdgdev.confession.R.string.no_confession_today_at, listOf(locationLabel))
-            ConfessionFilterMode.TOMORROW -> Pair(com.hdgdev.confession.R.string.no_confession_tomorrow_at, listOf(locationLabel))
-            ConfessionFilterMode.ALL -> Pair(com.hdgdev.confession.R.string.no_confession_anytime_at, listOf(locationLabel))
+            ConfessionFilterMode.TODAY -> Pair(com.hdgdev.confession.R.string.empty_search_today, listOf(locationLabel))
+            ConfessionFilterMode.TOMORROW -> Pair(com.hdgdev.confession.R.string.empty_search_tomorrow, listOf(locationLabel))
+            ConfessionFilterMode.ALL -> Pair(com.hdgdev.confession.R.string.empty_search_all, listOf(locationLabel))
         }
     }
 

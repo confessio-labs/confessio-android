@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.widget.Toast
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
+import com.hdgdev.confession.R
 import com.hdgdev.confession.ui.component.ChurchListBottomSheet
 import com.hdgdev.confession.ui.component.MapFirstSearchBar
 import com.hdgdev.confession.ui.screen.map.component.MapFloatingLocationButton
