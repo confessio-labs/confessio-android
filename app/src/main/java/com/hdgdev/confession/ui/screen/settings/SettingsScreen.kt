@@ -98,8 +98,7 @@ fun SettingsScreen(
                     Icon(imageVector = Icons.Default.Star, contentDescription = null)
                 },
                 modifier = Modifier.clickable {
-                    val intent = Intent(Intent.ACTION_VIEW, "https://confessio.fr".toUri())
-                    context.startActivity(intent)
+                    com.hdgdev.confession.ui.navigation.ExternalNavigator.openWebsite(context, "https://confessio.fr")
                 }
             )
 
@@ -111,8 +110,7 @@ fun SettingsScreen(
                     Icon(imageVector = Icons.Default.Info, contentDescription = null)
                 },
                 modifier = Modifier.clickable {
-                    val intent = Intent(Intent.ACTION_VIEW, "https://www.messes.info/".toUri())
-                    context.startActivity(intent)
+                    com.hdgdev.confession.ui.navigation.ExternalNavigator.openWebsite(context, "https://www.messes.info/")
                 }
             )
 

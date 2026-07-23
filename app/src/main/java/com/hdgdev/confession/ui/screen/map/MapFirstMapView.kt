@@ -689,7 +689,7 @@ private fun Church?.selectedChurchSignature(): Int? {
 }
 
 private fun Instant.toShortPreviewLabel(): String {
-    val zoneId = ZoneId.systemDefault()
+    val zoneId = ZoneId.of("Europe/Paris")
     val localDateTime = atZone(zoneId)
     val localDate = localDateTime.toLocalDate()
     val today = LocalDate.now(zoneId)

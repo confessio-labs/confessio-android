@@ -220,12 +220,11 @@ fun MapFirstScreen(
                         onDismiss = viewModel::clearSelection,
                         onOpenDetails = { onChurchDetailClick(church.id.toString()) },
                         onOpenDirections = {
-                            val uri = "geo:${church.latitude},${church.longitude}?q=${church.latitude},${church.longitude}(${church.name})"
-                                .toUri()
-                            runCatching {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, uri))
-                            }.onFailure {
-                                Toast.makeText(context, "Aucune application de navigation disponible", Toast.LENGTH_SHORT).show()
+                            val success = com.hdgdev.confession.ui.navigation.ExternalNavigator.openDirections(
+                                context, church.latitude, church.longitude, church.name
+                            )
+                            if (!success) {
+                                Toast.makeText(context, context.getString(R.string.error_no_map_app), Toast.LENGTH_SHORT).show()
                             }
                         },
                         modifier = Modifier

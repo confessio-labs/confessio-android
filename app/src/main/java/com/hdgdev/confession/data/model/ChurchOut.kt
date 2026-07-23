@@ -54,7 +54,7 @@ fun String.toInstantOrNull(): Instant? {
             .recoverCatching { Instant.parse(normalized) }
             .getOrNull()
     } else {
-        runCatching { LocalDateTime.parse(normalized).atZone(ZoneId.systemDefault()).toInstant() }
+        runCatching { LocalDateTime.parse(normalized).atZone(ZoneId.of("Europe/Paris")).toInstant() }
             .getOrNull()
     }
 }

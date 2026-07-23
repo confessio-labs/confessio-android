@@ -73,18 +73,17 @@ fun ChurchDetailScreen(
                 details = state.details,
                 onOpenMap = {
                     val church = state.details.church
-                    val uri = "geo:${church.latitude},${church.longitude}?q=${church.latitude},${church.longitude}(${church.name})".toUri()
-                    runCatching {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
-                    }.onFailure {
+                    val success = com.hdgdev.confession.ui.navigation.ExternalNavigator.openDirections(
+                        context, church.latitude, church.longitude, church.name
+                    )
+                    if (!success) {
                         Toast.makeText(context, context.getString(R.string.error_no_map_app), Toast.LENGTH_SHORT).show()
                     }
                 },
                 onOpenExternalWebsite = {
                     val targetUrl = state.details.websiteHomeUrl ?: "https://confessio.fr"
-                    runCatching {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, targetUrl.toUri()))
-                    }.onFailure {
+                    val success = com.hdgdev.confession.ui.navigation.ExternalNavigator.openWebsite(context, targetUrl)
+                    if (!success) {
                         Toast.makeText(context, context.getString(R.string.error_no_browser_app), Toast.LENGTH_SHORT).show()
                     }
                 },

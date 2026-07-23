@@ -65,13 +65,14 @@ enum class ConfessionFilterMode {
     }
 }
 
-fun ConfessionFilterMode.toDateFilterString(): String? {
+fun ConfessionFilterMode.toDateFilterString(zoneId: java.time.ZoneId = java.time.ZoneId.of("Europe/Paris")): String? {
+    val today = LocalDate.now(zoneId)
     return when (this) {
         ConfessionFilterMode.TODAY ->
-            LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE)
+            today.format(DateTimeFormatter.ISO_LOCAL_DATE)
 
         ConfessionFilterMode.TOMORROW ->
-            LocalDate.now().plusDays(1).format(DateTimeFormatter.ISO_LOCAL_DATE)
+            today.plusDays(1).format(DateTimeFormatter.ISO_LOCAL_DATE)
 
         ConfessionFilterMode.ALL -> null
     }
