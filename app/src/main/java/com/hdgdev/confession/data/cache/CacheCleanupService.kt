@@ -15,11 +15,8 @@ class CacheCleanupService @Inject constructor(
 ) {
     fun cleanup() {
         applicationScope.launch(Dispatchers.IO) {
-            // 30 jours = 30 * 24 * 3600 * 1000 ms
-            churchCache.clearExpired(maxAgeMs = 30L * 24 * 3600 * 1000)
-
-            // 7 jours = 7 * 24 * 3600 * 1000 ms
-            churchDetailsCache.clearExpired(maxAgeMs = 7L * 24 * 3600 * 1000)
+            churchCache.clearExpired(maxAgeMs = CachePolicy.MapSearch.PERSISTENT_STALE_MAX_TTL_MS)
+            churchDetailsCache.clearExpired(maxAgeMs = CachePolicy.Details.PERSISTENT_STALE_MAX_TTL_MS)
         }
     }
 }

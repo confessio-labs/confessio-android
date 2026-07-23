@@ -127,12 +127,11 @@ class ChurchRepositoryImpl @Inject constructor(
             return primaryResult.copy(freshness = DataFreshness.FRESH)
         } catch (cancellation: CancellationException) {
             throw cancellation
-        } catch (e: Exception) {
-            Log.w(TAG, "API fetch failed, attempting local fallback", e)
+        } catch (e: java.io.IOException) {
+            Log.w(TAG, "API fetch failed due to network error, attempting local fallback", e)
 
             if (persistentEntry != null && persistentEntry.isStaleValid(now, CachePolicy.MapSearch.PERSISTENT_STALE_MAX_TTL_MS)) {
                 Log.d(TAG, "Persistent cache STALE FALLBACK: ${persistentEntry.data.size} churches")
-                memoryKey?.let { memoryCache.putChurches(it, persistentEntry.data) }
                 return ChurchSearchResult(
                     churches = persistentEntry.data,
                     source = ChurchSearchResultSource.PERSISTENT_CACHE,
@@ -141,7 +140,7 @@ class ChurchRepositoryImpl @Inject constructor(
             }
 
             if (roundedMinLat != null && roundedMinLng != null && roundedMaxLat != null && roundedMaxLng != null) {
-                val allCached = churchCache.getAll(dateFilter)
+                val allCached = churchCache.getAll(dateFilter, CachePolicy.MapSearch.PERSISTENT_STALE_MAX_TTL_MS)
                 val filtered = allCached.filter { church ->
                     church.latitude >= roundedMinLat && church.latitude <= roundedMaxLat &&
                     church.longitude >= roundedMinLng && church.longitude <= roundedMaxLng
@@ -185,10 +184,9 @@ class ChurchRepositoryImpl @Inject constructor(
             return details
         } catch (cancellation: CancellationException) {
             throw cancellation
-        } catch (e: Exception) {
+        } catch (e: java.io.IOException) {
             if (persistentEntry != null && persistentEntry.isStaleValid(now, CachePolicy.Details.PERSISTENT_STALE_MAX_TTL_MS)) {
                 Log.d(TAG, "Persistent cache STALE FALLBACK for details: $churchId")
-                memoryCache.putChurchDetails(churchId, persistentEntry.data)
                 return persistentEntry.data
             }
             throw e

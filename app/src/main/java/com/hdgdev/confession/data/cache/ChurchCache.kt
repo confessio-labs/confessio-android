@@ -8,7 +8,7 @@ interface ChurchCache {
     suspend fun put(key: String, churches: List<Church>)
     suspend fun clear()
     suspend fun clearExpired(maxAgeMs: Long)
-    suspend fun getAll(dateFilter: String?): List<Church>
+    suspend fun getAll(dateFilter: String?, maxAgeMs: Long = CachePolicy.MapSearch.PERSISTENT_STALE_MAX_TTL_MS): List<Church>
 
     fun generateKey(
         latitude: Double? = null,

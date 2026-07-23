@@ -48,15 +48,12 @@ class PersistentChurchCache @Inject constructor(
         churchDao.clearAll()
     }
 
-    override suspend fun getAll(dateFilter: String?): List<Church> {
-        val allEntities = churchDao.getAll()
+    override suspend fun getAll(dateFilter: String?, maxAgeMs: Long): List<Church> {
+        val now = System.currentTimeMillis()
+        val allEntities = churchDao.getAll().filter { (now - it.timestamp) <= maxAgeMs }
         val dateKeyPart = dateFilter ?: "all"
         
-        var filtered = allEntities.filter { it.cacheKey.contains(":$dateKeyPart:") }
-        if (filtered.isEmpty() && dateFilter != null) {
-            filtered = allEntities
-        }
-        
+        val filtered = allEntities.filter { it.cacheKey.contains(":$dateKeyPart:") }
         return filtered.map { it.toDomain() }.distinctBy { it.id }
     }
 
