@@ -6,16 +6,22 @@ import com.hdgdev.confession.data.db.entity.toDomain
 import com.hdgdev.confession.domain.model.Church
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.math.round
 
 @Singleton
 class PersistentChurchCache @Inject constructor(
     private val churchDao: ChurchDao
 ) : ChurchCache {
 
-    override suspend fun get(key: String): List<Church>? {
+    override suspend fun getEntry(key: String): CacheEntry<List<Church>>? {
         val cached = churchDao.getChurchesByCacheKey(key)
-        return if (cached.isEmpty()) null else cached.map { it.toDomain() }
+        if (cached.isEmpty()) return null
+        val churches = cached.map { it.toDomain() }
+        val oldestTimestamp = cached.minOf { it.timestamp }
+        return CacheEntry(data = churches, timestamp = oldestTimestamp)
+    }
+
+    override suspend fun get(key: String): List<Church>? {
+        return getEntry(key)?.data
     }
 
     override suspend fun put(key: String, churches: List<Church>) {
@@ -35,22 +41,19 @@ class PersistentChurchCache @Inject constructor(
                 timestamp = now
             )
         }
-        churchDao.insertAll(entities)
+        churchDao.replaceForKey(key, entities)
     }
 
     override suspend fun clear() {
         churchDao.clearAll()
     }
 
-    override suspend fun getAll(dateFilter: String?): List<Church> {
-        val allEntities = churchDao.getAll()
+    override suspend fun getAll(dateFilter: String?, maxAgeMs: Long): List<Church> {
+        val now = System.currentTimeMillis()
+        val allEntities = churchDao.getAll().filter { (now - it.timestamp) <= maxAgeMs }
         val dateKeyPart = dateFilter ?: "all"
         
-        var filtered = allEntities.filter { it.cacheKey.contains(":$dateKeyPart:") }
-        if (filtered.isEmpty() && dateFilter != null) {
-            filtered = allEntities
-        }
-        
+        val filtered = allEntities.filter { it.cacheKey.contains(":$dateKeyPart:") }
         return filtered.map { it.toDomain() }.distinctBy { it.id }
     }
 

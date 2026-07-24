@@ -6,6 +6,11 @@ enum class ChurchSearchResultSource {
     NETWORK
 }
 
+enum class DataFreshness {
+    FRESH,
+    STALE
+}
+
 data class SearchAggregation(
     val type: String,
     val name: String,
@@ -21,8 +26,15 @@ data class SearchAggregation(
 data class ChurchSearchResult(
     val churches: List<Church> = emptyList(),
     val aggregations: List<SearchAggregation> = emptyList(),
-    val source: ChurchSearchResultSource = ChurchSearchResultSource.NETWORK
+    val source: ChurchSearchResultSource = ChurchSearchResultSource.NETWORK,
+    val freshness: DataFreshness = DataFreshness.FRESH
 ) {
     val isCompleteForBounds: Boolean
         get() = aggregations.isEmpty()
 }
+
+data class ChurchDetailsResult(
+    val details: ChurchDetails,
+    val source: ChurchSearchResultSource = ChurchSearchResultSource.NETWORK,
+    val freshness: DataFreshness = DataFreshness.FRESH
+)

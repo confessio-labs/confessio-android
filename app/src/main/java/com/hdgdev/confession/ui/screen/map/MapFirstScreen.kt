@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.widget.Toast
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
+import com.hdgdev.confession.R
 import com.hdgdev.confession.ui.component.ChurchListBottomSheet
 import com.hdgdev.confession.ui.component.MapFirstSearchBar
 import com.hdgdev.confession.ui.screen.map.component.MapFloatingLocationButton
@@ -64,6 +65,11 @@ fun MapFirstScreen(
         NetworkUtils.observeOnlineState(context)
     }.collectAsStateWithLifecycle(initialValue = remember(context) { NetworkUtils.hasNetworkConnection(context) })
 
+    androidx.activity.compose.BackHandler(enabled = uiState.search.isSearchBarVisible) {
+        focusManager.clearFocus()
+        viewModel.toggleSearchBarVisibility()
+    }
+
     var locationClient by remember { mutableStateOf<FusedLocationProviderClient?>(null) }
     var userLocation by remember { mutableStateOf<Pair<Double, Double>?>(null) }
 
@@ -80,8 +86,6 @@ fun MapFirstScreen(
                 loadUserLocation(context, locationClient) { lat, lng ->
                     userLocation = lat to lng
                 }
-            } else {
-                userLocation = com.hdgdev.confession.util.GeographyConstants.PARIS_LAT to com.hdgdev.confession.util.GeographyConstants.PARIS_LNG
             }
         }
     )
@@ -92,8 +96,6 @@ fun MapFirstScreen(
             loadUserLocation(context, locationClient) { lat, lng ->
                 userLocation = lat to lng
             }
-        } else {
-            permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
         }
     }
 
@@ -205,6 +207,16 @@ fun MapFirstScreen(
                         viewModel.toggleSearchBarVisibility()
                     },
                     onRecenterMap = viewModel::requestRecenterMap,
+                    onLocationButtonClick = {
+                        if (LocationHelper.hasLocationPermission(context)) {
+                            loadUserLocation(context, locationClient) { lat, lng ->
+                                userLocation = lat to lng
+                                viewModel.requestRecenterMap(lat, lng)
+                            }
+                        } else {
+                            permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                        }
+                    },
                     modifier = Modifier.align(Alignment.BottomEnd)
                 )
 
@@ -214,12 +226,11 @@ fun MapFirstScreen(
                         onDismiss = viewModel::clearSelection,
                         onOpenDetails = { onChurchDetailClick(church.id.toString()) },
                         onOpenDirections = {
-                            val uri = "geo:${church.latitude},${church.longitude}?q=${church.latitude},${church.longitude}(${church.name})"
-                                .toUri()
-                            runCatching {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, uri))
-                            }.onFailure {
-                                Toast.makeText(context, "Aucune application de navigation disponible", Toast.LENGTH_SHORT).show()
+                            val success = com.hdgdev.confession.ui.navigation.ExternalNavigator.openDirections(
+                                context, church.latitude, church.longitude, church.name
+                            )
+                            if (!success) {
+                                Toast.makeText(context, context.getString(R.string.error_no_map_app), Toast.LENGTH_SHORT).show()
                             }
                         },
                         modifier = Modifier
@@ -245,7 +256,6 @@ private fun loadUserLocation(
     if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) !=
         PackageManager.PERMISSION_GRANTED
     ) {
-        onSuccess(com.hdgdev.confession.util.GeographyConstants.PARIS_LAT, com.hdgdev.confession.util.GeographyConstants.PARIS_LNG)
         return
     }
 
@@ -253,11 +263,6 @@ private fun loadUserLocation(
         ?.addOnSuccessListener { location ->
             if (location != null) {
                 onSuccess(location.latitude, location.longitude)
-            } else {
-                onSuccess(com.hdgdev.confession.util.GeographyConstants.PARIS_LAT, com.hdgdev.confession.util.GeographyConstants.PARIS_LNG)
             }
-        }
-        ?.addOnFailureListener {
-            onSuccess(com.hdgdev.confession.util.GeographyConstants.PARIS_LAT, com.hdgdev.confession.util.GeographyConstants.PARIS_LNG)
         }
 }

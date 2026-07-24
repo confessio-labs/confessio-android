@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hdgdev.confession.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,6 +47,19 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     var showDialog by remember { mutableStateOf(false) }
+    val resetState by viewModel.resetState.collectAsStateWithLifecycle()
+
+    androidx.compose.runtime.LaunchedEffect(resetState) {
+        when (val state = resetState) {
+            is ResetState.Success -> {
+                android.widget.Toast.makeText(context, context.getString(R.string.hard_reset_success), android.widget.Toast.LENGTH_SHORT).show()
+            }
+            is ResetState.Error -> {
+                android.widget.Toast.makeText(context, state.message, android.widget.Toast.LENGTH_SHORT).show()
+            }
+            else -> {}
+        }
+    }
 
     if (showDialog) {
         AlertDialog(
@@ -78,7 +92,7 @@ fun SettingsScreen(
                 title = { Text(stringResource(R.string.settings)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 }
             )
@@ -98,8 +112,7 @@ fun SettingsScreen(
                     Icon(imageVector = Icons.Default.Star, contentDescription = null)
                 },
                 modifier = Modifier.clickable {
-                    val intent = Intent(Intent.ACTION_VIEW, "https://confessio.fr".toUri())
-                    context.startActivity(intent)
+                    com.hdgdev.confession.ui.navigation.ExternalNavigator.openWebsite(context, "https://confessio.fr")
                 }
             )
 
@@ -111,8 +124,7 @@ fun SettingsScreen(
                     Icon(imageVector = Icons.Default.Info, contentDescription = null)
                 },
                 modifier = Modifier.clickable {
-                    val intent = Intent(Intent.ACTION_VIEW, "https://www.messes.info/".toUri())
-                    context.startActivity(intent)
+                    com.hdgdev.confession.ui.navigation.ExternalNavigator.openWebsite(context, "https://www.messes.info/")
                 }
             )
 
@@ -139,9 +151,9 @@ fun SettingsScreen(
                         putExtra(Intent.EXTRA_SUBJECT, "[Confession App] Retour utilisateur")
                     }
                     runCatching {
-                        context.startActivity(Intent.createChooser(intent, "Envoyer un e-mail"))
+                        context.startActivity(Intent.createChooser(intent, context.getString(R.string.send_email_chooser)))
                     }.onFailure {
-                        android.widget.Toast.makeText(context, "Aucune application d'e-mail disponible", android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(context, context.getString(R.string.error_no_email_app), android.widget.Toast.LENGTH_SHORT).show()
                     }
                 }
             )

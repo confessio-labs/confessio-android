@@ -53,6 +53,7 @@ class MapSearchDelegate(
 
     private var autocompleteJob: Job? = null
     private var searchJob: Job? = null
+    private var submissionGeneration = 0L
 
     fun onSearchQueryChanged(query: String) {
         _searchQuery.value = query
@@ -128,11 +129,11 @@ class MapSearchDelegate(
             }
 
             suggestions
-        } catch (e: CancellationException) {
+        } catch (cancellation: CancellationException) {
             if (_searchQuery.value.trim() == trimmedQuery) {
                 _isAutocompleteLoading.value = false
             }
-            throw e
+            throw cancellation
         } catch (e: Exception) {
             Log.e(TAG, "Autocomplete error for query=$trimmedQuery", e)
             if (_searchQuery.value.trim() == trimmedQuery) {
@@ -188,6 +189,7 @@ class MapSearchDelegate(
     }
 
     private suspend fun resolveSelectedSuggestion(item: AutocompleteSearchResult, fallbackQuery: String) {
+        val generation = ++submissionGeneration
         _isSearchSubmitting.value = true
         _searchStatusBanner.value = null
         actions.setMapStatusBanner(null)
@@ -201,14 +203,20 @@ class MapSearchDelegate(
                 item.isDioceseSuggestion() -> resolveDioceseSuggestion(item, fallbackQuery)
                 else -> resolveLocationSuggestion(item, fallbackQuery)
             }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (e: Exception) {
             Log.e(TAG, "Search error for ${item.name}", e)
-            _searchStatusBanner.value = StatusBanner(
-                tone = StatusTone.ERROR,
-                messageResId = com.hdgdev.confession.R.string.search_error_generic
-            )
+            if (generation == submissionGeneration) {
+                _searchStatusBanner.value = StatusBanner(
+                    tone = StatusTone.ERROR,
+                    messageResId = com.hdgdev.confession.R.string.search_error_generic
+                )
+            }
         } finally {
-            _isSearchSubmitting.value = false
+            if (generation == submissionGeneration) {
+                _isSearchSubmitting.value = false
+            }
         }
     }
 
@@ -248,16 +256,10 @@ class MapSearchDelegate(
     }
 
     private suspend fun resolveLocationSuggestion(item: AutocompleteSearchResult, fallbackQuery: String) {
-        val exactChurch = resolveExactChurch(item)
-        val focusChurch = exactChurch?.church
+        val targetLat = item.latitude
+        val targetLng = item.longitude
 
-        val resolvedLocation = when {
-            focusChurch != null -> focusChurch.latitude to focusChurch.longitude
-            item.latitude != null && item.longitude != null -> item.latitude to item.longitude
-            else -> null
-        }
-
-        if (resolvedLocation == null) {
+        if (targetLat == null || targetLng == null) {
             _searchStatusBanner.value = StatusBanner(
                 tone = StatusTone.ERROR,
                 messageResId = com.hdgdev.confession.R.string.location_not_found,
@@ -266,43 +268,48 @@ class MapSearchDelegate(
             return
         }
 
-        val (latitude, longitude) = resolvedLocation
-        actions.requestRecenterMap(latitude, longitude)
+        actions.requestRecenterMap(targetLat, targetLng)
+
+        val halfSpanLat = GeographyConstants.SEARCH_LAT_SPAN / 2.0
+        val halfSpanLng = GeographyConstants.SEARCH_LNG_SPAN / 2.0
+        val minLat = targetLat - halfSpanLat
+        val maxLat = targetLat + halfSpanLat
+        val minLng = targetLng - halfSpanLng
+        val maxLng = targetLng + halfSpanLng
 
         val searchResult = getNearbyChurchesUseCase(
-            latitude = latitude,
-            longitude = longitude,
+            latitude = targetLat,
+            longitude = targetLng,
+            minLat = minLat,
+            minLng = minLng,
+            maxLat = maxLat,
+            maxLng = maxLng,
             dateFilter = actions.getFilterMode().toDateFilterString(),
             forceRefresh = true,
             hourMin = GeographyConstants.HOUR_MIN,
             hourMax = GeographyConstants.HOUR_MAX
         )
-        val churches = searchResult.churches
 
-        val mergedChurches = if (focusChurch != null && actions.getFilterMode() == ConfessionFilterMode.ALL) {
-            val resolvedFocusChurch = churches.firstOrNull { it.id == focusChurch.id } ?: focusChurch
-            listOf(resolvedFocusChurch) + churches
+        val itemUuid = item.uuid
+        val targetChurch = if (itemUuid != null) {
+            searchResult.churches.find { it.id == itemUuid }
+                ?: fetchSingleChurchDetails(itemUuid)
         } else {
-            churches
-        }.distinctBy { it.id }
-
-        actions.replaceLoadedChurches(mergedChurches)
-        actions.setSelectedChurch(focusChurch?.let { church ->
-            mergedChurches.firstOrNull { it.id == church.id }
-                ?: if (actions.getFilterMode() == ConfessionFilterMode.ALL) church else null
-        })
-        actions.setMapDataSource(searchResult.source)
-        actions.setMapStatusBanner(if (searchResult.isCompleteForBounds) {
             null
-        } else {
-            StatusBanner(
-                tone = StatusTone.INFO,
-                messageResId = com.hdgdev.confession.R.string.zoom_more_results
-            )
-        })
+        }
 
-        if (mergedChurches.isEmpty()) {
-            val (resId, args) = emptyNearbySearchMessage(currentMode = actions.getFilterMode(), locationLabel = fallbackQuery)
+        if (targetChurch != null) {
+            actions.setSelectedChurch(targetChurch)
+        } else {
+            actions.setSelectedChurch(null)
+        }
+
+        actions.replaceLoadedChurches(searchResult.churches)
+        actions.setMapDataSource(searchResult.source)
+        actions.setMapStatusBanner(null)
+
+        if (searchResult.churches.isEmpty()) {
+            val (resId, args) = emptySearchMessage(currentMode = actions.getFilterMode(), locationLabel = item.name)
             _searchStatusBanner.value = StatusBanner(
                 tone = StatusTone.INFO,
                 messageResId = resId,
@@ -311,39 +318,23 @@ class MapSearchDelegate(
         }
     }
 
-    private suspend fun resolveExactChurch(item: AutocompleteSearchResult) =
-        extractChurchUuid(item)?.let { churchUuid ->
-            runCatching { getChurchDetailsUseCase(churchUuid) }
-                .onFailure { error ->
-                    Log.w(TAG, "Unable to resolve church details for suggestion=${item.name}", error)
-                }
-                .getOrNull()
+    private suspend fun fetchSingleChurchDetails(churchId: UUID): Church? {
+        return try {
+            getChurchDetailsUseCase(churchId).church
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to fetch church details for $churchId", e)
+            null
         }
-
-    private fun extractChurchUuid(item: AutocompleteSearchResult): UUID? {
-        if (item.isChurchSuggestion() && item.uuid != null) {
-            return item.uuid
-        }
-
-        return UrlUtils.extractChurchUuidFromUrl(item.url)
     }
 
     private fun emptySearchMessage(currentMode: ConfessionFilterMode, locationLabel: String): Pair<Int, List<Any>> {
-        val resId = when (currentMode) {
-            ConfessionFilterMode.TODAY -> com.hdgdev.confession.R.string.empty_search_today
-            ConfessionFilterMode.TOMORROW -> com.hdgdev.confession.R.string.empty_search_tomorrow
-            ConfessionFilterMode.ALL -> com.hdgdev.confession.R.string.empty_search_all
+        return when (currentMode) {
+            ConfessionFilterMode.TODAY -> Pair(com.hdgdev.confession.R.string.empty_search_today, listOf(locationLabel))
+            ConfessionFilterMode.TOMORROW -> Pair(com.hdgdev.confession.R.string.empty_search_tomorrow, listOf(locationLabel))
+            ConfessionFilterMode.ALL -> Pair(com.hdgdev.confession.R.string.empty_search_all, listOf(locationLabel))
         }
-        return resId to listOf(locationLabel)
-    }
-
-    private fun emptyNearbySearchMessage(currentMode: ConfessionFilterMode, locationLabel: String): Pair<Int, List<Any>> {
-        val resId = when (currentMode) {
-            ConfessionFilterMode.TODAY -> com.hdgdev.confession.R.string.empty_nearby_search_today
-            ConfessionFilterMode.TOMORROW -> com.hdgdev.confession.R.string.empty_nearby_search_tomorrow
-            ConfessionFilterMode.ALL -> com.hdgdev.confession.R.string.empty_nearby_search_all
-        }
-        return resId to listOf(locationLabel)
     }
 
     companion object {

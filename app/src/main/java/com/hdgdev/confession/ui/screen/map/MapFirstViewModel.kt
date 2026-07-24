@@ -65,13 +65,14 @@ enum class ConfessionFilterMode {
     }
 }
 
-fun ConfessionFilterMode.toDateFilterString(): String? {
+fun ConfessionFilterMode.toDateFilterString(zoneId: java.time.ZoneId = java.time.ZoneId.of("Europe/Paris")): String? {
+    val today = LocalDate.now(zoneId)
     return when (this) {
         ConfessionFilterMode.TODAY ->
-            LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE)
+            today.format(DateTimeFormatter.ISO_LOCAL_DATE)
 
         ConfessionFilterMode.TOMORROW ->
-            LocalDate.now().plusDays(1).format(DateTimeFormatter.ISO_LOCAL_DATE)
+            today.plusDays(1).format(DateTimeFormatter.ISO_LOCAL_DATE)
 
         ConfessionFilterMode.ALL -> null
     }
@@ -86,6 +87,7 @@ data class MapUiState(
     val isManualRefreshInProgress: Boolean = false,
     val statusBanner: StatusBanner? = null,
     val dataSource: ChurchSearchResultSource? = null,
+    val dataFreshness: com.hdgdev.confession.domain.model.DataFreshness = com.hdgdev.confession.domain.model.DataFreshness.FRESH,
     val resultCount: Int = 0,
     val hasViewportBounds: Boolean = false
 )
@@ -623,7 +625,7 @@ class MapFirstViewModel @Inject constructor(
                         tone = StatusTone.INFO,
                         messageResId = emptyZoneMessage(filterMode)
                     )
-                } else if (!isNetworkAvailable) {
+                } else if (searchResult.freshness == com.hdgdev.confession.domain.model.DataFreshness.STALE) {
                     StatusBanner(
                         tone = StatusTone.WARNING,
                         messageResId = com.hdgdev.confession.R.string.offline_fallback_message
@@ -632,7 +634,7 @@ class MapFirstViewModel @Inject constructor(
                     null
                 }
             } else {
-                _mapStatusBanner.value = if (!isNetworkAvailable) {
+                _mapStatusBanner.value = if (searchResult.freshness == com.hdgdev.confession.domain.model.DataFreshness.STALE) {
                     StatusBanner(
                         tone = StatusTone.WARNING,
                         messageResId = com.hdgdev.confession.R.string.offline_fallback_message

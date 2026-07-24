@@ -39,13 +39,29 @@ fun ChurchDetailContent(
     details: ChurchDetails,
     onOpenMap: () -> Unit,
     onOpenExternalWebsite: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    freshness: com.hdgdev.confession.domain.model.DataFreshness = com.hdgdev.confession.domain.model.DataFreshness.FRESH
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
+        if (freshness == com.hdgdev.confession.domain.model.DataFreshness.STALE) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.tertiaryContainer)
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.stale_details_warning),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                )
+            }
+        }
+
         ChurchHeaderSection(details = details)
 
         OutlinedButton(

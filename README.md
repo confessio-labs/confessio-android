@@ -20,8 +20,8 @@ Le projet s'appuie sur les données ouvertes de la plateforme [confessio.fr](htt
 * **Enseignements Pédagogiques :** Articles explicatifs sur les quatre étapes fondamentales du sacrement : la Contrition, la Confession, l'Absolution et la Satisfaction (source : *Claves*).
 
 ### ⚙️ Conception & Vie Privée
-* **Mode Hors-ligne :** Mise en cache robuste des listes géographiques et des fiches paroissiales pour un accès réseau dégradé ou absent (dans l'église).
-* **Zéro traceur, Zéro compte :** L'application ne stocke ni ne transmet aucune donnée personnelle. La géolocalisation est uniquement traitée localement.
+* **Mode Hors-ligne :** Cache intelligent (mémoire et Room) des résultats cartographiques et fiches détaillées d'églises avec gestion de la fraîcheur des données et fallback hors-ligne.
+* **Transmission des données de recherche :** L'application ne crée aucun compte et n'intègre aucun traceur publicitaire. Lorsque vous effectuez une recherche ou utilisez la géolocalisation pour afficher les églises environnantes, vos requêtes textuelles ainsi que vos coordonnées GPS (arrondies à 2 ou 3 décimales pour préserver la précision exacte de votre position) sont transmises à l'API `confessio.fr` pour retourner les résultats correspondants.
 
 ---
 
@@ -47,7 +47,7 @@ Le projet s'appuie sur les données ouvertes de la plateforme [confessio.fr](htt
 ### Lancement Local
 1. Clonez le dépôt public :
    ```bash
-   git clone https://github.com/votre-organisation/confessio-android.git
+   git clone https://github.com/confessio-labs/confessio-android.git
    ```
 2. Ouvrez le dossier dans Android Studio.
 3. Synchronisez les dépendances Gradle.
@@ -75,7 +75,4 @@ Les contributions (retours d'UI, corrections de bugs, traductions) sont les bien
 
 ## 📄 Licence
 
-Ce projet est sous licence **MIT**. Voir le fichier [LICENSE](LICENSE) pour plus de détails. 
-
-* **versionCode :** `20260719`
-* **versionName :** `1.0.0`
+Ce projet est sous licence **MIT**. Voir le fichier [LICENSE](LICENSE) pour plus de détails.

@@ -12,4 +12,6 @@ object GeographyConstants {
     const val HOUR_MIN = 0
     const val HOUR_MAX = 1439
     const val MIN_AUTOCOMPLETE_QUERY_LENGTH = 2
+    const val SEARCH_LAT_SPAN = 0.1
+    const val SEARCH_LNG_SPAN = 0.1
 }

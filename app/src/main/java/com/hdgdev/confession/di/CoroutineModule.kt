@@ -16,6 +16,6 @@ object CoroutineModule {
     @Singleton
     @ApplicationScope
     fun provideApplicationScope(): CoroutineScope {
-        return CoroutineScope(SupervisorJob())
+        return CoroutineScope(SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
     }
 }

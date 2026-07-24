@@ -160,7 +160,7 @@ fun SelectedChurchQuickPreview(
 }
 
 private fun Instant.toPreviewLabel(): String {
-    val zoneId = ZoneId.systemDefault()
+    val zoneId = ZoneId.of("Europe/Paris")
     val localDateTime = atZone(zoneId)
     val localDate = localDateTime.toLocalDate()
     val today = LocalDate.now(zoneId)

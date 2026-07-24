@@ -6,7 +6,11 @@ import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -104,6 +108,12 @@ fun MapFirstMapView(
     onMapClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val currentOnChurchClick by rememberUpdatedState(onChurchClick)
+    val currentOnMapClick by rememberUpdatedState(onMapClick)
+    val currentOnMapBoundsChanged by rememberUpdatedState(onMapBoundsChanged)
+    val currentOnCameraStateChanged by rememberUpdatedState(onCameraStateChanged)
+    val currentOnRecentered by rememberUpdatedState(onRecentered)
+
     val mapView = rememberMapViewWithLifecycle()
     val mapState = remember { MapState() }
     val density = LocalDensity.current
@@ -126,6 +136,7 @@ fun MapFirstMapView(
                         Log.d(TAG, "Style loaded")
                         mapState.style = style
 
+                        localizeMapLabelsToFrench(style)
                         ensureSourcesAndLayers(style)
                         mapState.isReady = true
 
@@ -160,7 +171,7 @@ fun MapFirstMapView(
                             val bounds = map.projection.visibleRegion.latLngBounds
                             val cameraPos = map.cameraPosition
 
-                            onCameraStateChanged(
+                            currentOnCameraStateChanged(
                                 CameraState(
                                     latitude = cameraPos.target?.latitude ?: Double.NaN,
                                     longitude = cameraPos.target?.longitude ?: Double.NaN,
@@ -168,7 +179,7 @@ fun MapFirstMapView(
                                 )
                             )
 
-                            onMapBoundsChanged(
+                            currentOnMapBoundsChanged(
                                 bounds.latitudeSouth,
                                 bounds.longitudeWest,
                                 bounds.latitudeNorth,
@@ -181,8 +192,8 @@ fun MapFirstMapView(
                                 map = map,
                                 clickLatLng = latLng,
                                 mapState = mapState,
-                                onChurchClick = onChurchClick,
-                                onMapClick = onMapClick
+                                onChurchClick = currentOnChurchClick,
+                                onMapClick = currentOnMapClick
                             )
                         }
 
@@ -193,7 +204,7 @@ fun MapFirstMapView(
                         mapState.currentSelectedChurchSignature = selectedChurch.selectedChurchSignature()
 
                         val initialBounds = map.projection.visibleRegion.latLngBounds
-                        onMapBoundsChanged(
+                        currentOnMapBoundsChanged(
                             initialBounds.latitudeSouth,
                             initialBounds.longitudeWest,
                             initialBounds.latitudeNorth,
@@ -268,10 +279,39 @@ fun MapFirstMapView(
 private class MapState {
     var map: MapLibreMap? = null
     var style: Style? = null
-    var isReady: Boolean = false
+    var isReady: Boolean by androidx.compose.runtime.mutableStateOf(false)
     var churchById: Map<UUID, Church> = emptyMap()
     var currentChurchSignature: Int = 0
     var currentSelectedChurchSignature: Int? = null
+}
+
+private fun localizeMapLabelsToFrench(style: Style) {
+    val customLayerIds = setOf(
+        CLUSTER_LAYER_ID,
+        CLUSTER_COUNT_LAYER_ID,
+        UNCLUSTERED_LAYER_ID,
+        UNCLUSTERED_CROSS_LAYER_ID,
+        UNCLUSTERED_SCHEDULE_LAYER_ID,
+        SELECTED_CHURCH_HALO_LAYER_ID,
+        SELECTED_CHURCH_LAYER_ID,
+        SELECTED_CHURCH_CROSS_LAYER_ID
+    )
+
+    for (layer in style.layers) {
+        if (layer is SymbolLayer && layer.id !in customLayerIds) {
+            runCatching {
+                layer.setProperties(
+                    textField(
+                        coalesce(
+                            get("name_fr"),
+                            get("name:fr"),
+                            get("name")
+                        )
+                    )
+                )
+            }
+        }
+    }
 }
 
 private fun ensureSourcesAndLayers(style: Style) {
@@ -571,9 +611,8 @@ private fun updateChurchSource(style: Style, churches: List<Church>) {
                         }
                     )
                     church.nextConfessionStart?.toShortPreviewLabel()?.let { label ->
-                        Log.d(TAG, "Church: ${church.name}, nextConfessionStart: ${church.nextConfessionStart}, label: $label")
                         addStringProperty("next_confession_label", label)
-                    } ?: Log.d(TAG, "Church: ${church.name} has null nextConfessionStart")
+                    }
                 }
             }
         )
@@ -684,7 +723,7 @@ private fun Church?.selectedChurchSignature(): Int? {
 }
 
 private fun Instant.toShortPreviewLabel(): String {
-    val zoneId = ZoneId.systemDefault()
+    val zoneId = ZoneId.of("Europe/Paris")
     val localDateTime = atZone(zoneId)
     val localDate = localDateTime.toLocalDate()
     val today = LocalDate.now(zoneId)

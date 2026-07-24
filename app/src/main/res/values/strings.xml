@@ -296,4 +296,12 @@ Accomplissons donc nos pénitences sacramentelles avec esprit de foi et gratitud
     <string name="error_no_navigation_app">Aucune application de navigation disponible</string>
     <string name="more_info_website">Consultez confessio.fr pour plus d\'informations</string>
 
+    <!-- Localisation & Navigation -->
+    <string name="back">Retour</string>
+    <string name="send_email_chooser">Envoyer un e-mail</string>
+    <string name="error_no_email_app">Aucune application d\'e-mail disponible</string>
+    <string name="hard_reset_success">Données locales réinitialisées avec succès</string>
+    <string name="hard_reset_error">Erreur lors de la réinitialisation des données</string>
+    <string name="stale_details_warning">Mode hors-ligne : données enregistrées localement</string>
+
 </resources>
